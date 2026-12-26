@@ -253,7 +253,14 @@ function calculate(){
     win>0
     ? "YOU WON "+win+" POINTS!"
     : "NO WIN - TRY AGAIN!";
-
+if(win>0){
+  ["r1","r2","r3","r4"].forEach(id=>{
+    $(id).classList.add("win-effect");
+    setTimeout(()=>{
+      $(id).classList.remove("win-effect");
+    },1500);
+  });
+}
   update();
 }
 function respin(){
