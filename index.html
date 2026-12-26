@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#101814">
-<title>Neon Reels | Premium Gaming Lobby</title>
+<title>Neon Reels | V12 Dashboard</title>
 
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -22,7 +22,9 @@ header{
 }
 .logo{font-size:23px;font-weight:1000;color:#35f5a4;letter-spacing:1px;text-shadow:0 0 12px #16ed9b}
 .balance{background:linear-gradient(145deg,#344c3c,#18251c);border:1px solid #59755d;border-radius:12px;padding:12px;color:#4bffad;font-weight:bold}
+
 main{max-width:900px;margin:auto;padding:16px}
+
 .auth-box{
  max-width:500px;margin:25px auto;padding:24px;
  background:linear-gradient(145deg,#263b30,#111a15);
@@ -41,6 +43,23 @@ main{max-width:900px;margin:auto;padding:16px}
 }
 #loginMessage{font-size:13px;margin-top:12px;color:#62ffb5;overflow-wrap:anywhere}
 #accountBox p{margin:8px 0;overflow-wrap:anywhere}
+
+.dashboard{
+ margin-top:18px;padding:15px;
+ background:#101c15;border:1px solid #39efa2;border-radius:12px;
+}
+.dashboard h3{color:#39efa2;margin-bottom:14px}
+.stats-grid{
+ display:grid;grid-template-columns:repeat(2,1fr);gap:10px;
+}
+.stat{
+ padding:13px 7px;background:#263b30;
+ border:1px solid #526b59;border-radius:10px;
+}
+.stat small{
+ display:block;color:#b3c5b8;font-size:10px;margin-bottom:8px;
+}
+.stat strong{color:#62ffb5;font-size:19px;overflow-wrap:anywhere}
 
 .banner{
  min-height:205px;border-radius:20px;padding:22px;display:flex;
@@ -85,14 +104,23 @@ main{max-width:900px;margin:auto;padding:16px}
 footer{position:fixed;bottom:0;left:0;width:100%;display:flex;justify-content:space-around;align-items:center;padding:12px 0 10px;background:linear-gradient(180deg,#26362d,#101914);border-top:1px solid #506b56;box-shadow:0 -8px 22px #000a;z-index:20}
 footer span{text-align:center;color:#aebfb1;font-size:11px;font-weight:bold;min-width:55px}
 footer b{display:block;font-size:21px;margin-bottom:5px;color:#39efa2}
-@media(min-width:650px){.games{grid-template-columns:repeat(3,minmax(0,1fr))}.banner{min-height:240px}.banner h1{font-size:35px}.art{height:190px}}
+
+@media(min-width:650px){
+ .games{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .banner{min-height:240px}
+ .banner h1{font-size:35px}
+ .art{height:190px}
+}
 </style>
 </head>
 
 <body>
+
 <header>
  <div class="logo">⚡ NEON REELS</div>
- <div class="balance" id="headerBalance" hidden>🪙 <span id="coins">1000</span> PTS</div>
+ <div class="balance" id="headerBalance" hidden>
+  🪙 <span id="coins">0</span> PTS
+ </div>
 </header>
 
 <section class="auth-box" id="authBox">
@@ -102,6 +130,7 @@ footer b{display:block;font-size:21px;margin-bottom:5px;color:#39efa2}
   <input id="authEmail" type="email" placeholder="Enter Email" autocomplete="email">
   <input id="authPassword" type="password" placeholder="Enter Password" autocomplete="current-password">
   <input id="referralInput" type="text" placeholder="Referral Code (Optional)">
+
   <button onclick="registerUser()">SIGN UP</button>
   <button onclick="loginUser()">LOGIN</button>
   <button onclick="resetPassword()">FORGOT PASSWORD</button>
@@ -110,38 +139,41 @@ footer b{display:block;font-size:21px;margin-bottom:5px;color:#39efa2}
  <div id="accountBox" hidden>
   <p id="accountEmail"></p>
   <p>Player ID: <span id="playerId">-</span></p>
- <p>Referrals: <span id="referralCount">0</span></p>
+  <p>Referral Code: <span id="myReferral">-</span></p>
+  <p>Referrals: <span id="referralCount">0</span></p>
 
-<div class="dashboard">
- <h3>📊 ACCOUNT DASHBOARD</h3>
+  <div class="dashboard">
+   <h3>📊 ACCOUNT DASHBOARD</h3>
 
- <div class="stats-grid">
-  <div class="stat">
-   <small>VIRTUAL BALANCE</small>
-   <strong id="serverBalance">0 PTS</strong>
+   <div class="stats-grid">
+    <div class="stat">
+     <small>VIRTUAL BALANCE</small>
+     <strong id="serverBalance">0 PTS</strong>
+    </div>
+
+    <div class="stat">
+     <small>TOTAL SPINS</small>
+     <strong id="totalSpins">0</strong>
+    </div>
+
+    <div class="stat">
+     <small>TOTAL WINS</small>
+     <strong id="totalWins">0</strong>
+    </div>
+   </div>
+
+   <button onclick="refreshDashboard()">REFRESH ACCOUNT</button>
   </div>
 
-  <div class="stat">
-   <small>TOTAL SPINS</small>
-   <strong id="totalSpins">0</strong>
-  </div>
-
-  <div class="stat">
-   <small>TOTAL WINS</small>
-   <strong id="totalWins">0</strong>
-  </div>
- </div>
-
- <button onclick="refreshDashboard()">REFRESH ACCOUNT</button>
-</div>
-
-<button onclick="copyReferral()">COPY REFERRAL</button>
+  <button onclick="copyReferral()">COPY REFERRAL</button>
   <button onclick="logoutUser()">LOGOUT</button>
  </div>
+
  <p id="loginMessage" aria-live="polite">Please login or signup.</p>
 </section>
 
 <main id="lobby" hidden>
+
  <section class="banner">
   <div class="banner-content">
    <span class="tag">WELCOME EVENT</span>
@@ -161,35 +193,64 @@ footer b{display:block;font-size:21px;margin-bottom:5px;color:#39efa2}
   <button class="tab" onclick="setCategory('originals',this)">⚡ Originals</button>
  </div>
 
- <div class="section-title"><h2>🔥 Featured Games</h2><span>4 GAMES</span></div>
-
- <div class="games" id="games">
-  <div class="game" data-category="popular slots originals" data-name="neon reels">
-   <div class="art art-one">🎰<small>NEON REELS</small></div>
-   <div class="game-info"><h3>Neon Reels</h3><p>Original Slot Arcade</p><a class="play" href="details.html">▶ PLAY NOW</a></div>
-  </div>
-  <div class="game" data-category="popular originals" data-name="lucky spin">
-   <div class="art art-two">🎡<small>LUCKY SPIN</small></div>
-   <div class="game-info"><h3>Lucky Spin</h3><p>Coming Soon</p><span class="play coming">COMING SOON</span></div>
-  </div>
-  <div class="game" data-category="slots" data-name="neon gems">
-   <div class="art art-three">💎<small>NEON GEMS</small></div>
-   <div class="game-info"><h3>Neon Gems</h3><p>Coming Soon</p><span class="play coming">COMING SOON</span></div>
-  </div>
-  <div class="game" data-category="originals popular" data-name="gold rush">
-   <div class="art art-four">🏆<small>GOLD RUSH</small></div>
-   <div class="game-info"><h3>Gold Rush</h3><p>Coming Soon</p><span class="play coming">COMING SOON</span></div>
-  </div>
+ <div class="section-title">
+  <h2>🔥 Featured Games</h2>
+  <span>4 GAMES</span>
  </div>
 
- <div class="section-title"><h2>✨ More Entertainment</h2><span>COMING SOON</span></div>
+ <div class="games" id="games">
+
+  <div class="game" data-category="popular slots originals" data-name="neon reels">
+   <div class="art art-one">🎰<small>NEON REELS</small></div>
+   <div class="game-info">
+    <h3>Neon Reels</h3>
+    <p>Original Slot Arcade</p>
+    <a class="play" href="details.html">▶ PLAY NOW</a>
+   </div>
+  </div>
+
+  <div class="game" data-category="popular originals" data-name="lucky spin">
+   <div class="art art-two">🎡<small>LUCKY SPIN</small></div>
+   <div class="game-info">
+    <h3>Lucky Spin</h3>
+    <p>Coming Soon</p>
+    <span class="play coming">COMING SOON</span>
+   </div>
+  </div>
+
+  <div class="game" data-category="slots" data-name="neon gems">
+   <div class="art art-three">💎<small>NEON GEMS</small></div>
+   <div class="game-info">
+    <h3>Neon Gems</h3>
+    <p>Coming Soon</p>
+    <span class="play coming">COMING SOON</span>
+   </div>
+  </div>
+
+  <div class="game" data-category="originals popular" data-name="gold rush">
+   <div class="art art-four">🏆<small>GOLD RUSH</small></div>
+   <div class="game-info">
+    <h3>Gold Rush</h3>
+    <p>Coming Soon</p>
+    <span class="play coming">COMING SOON</span>
+   </div>
+  </div>
+
+ </div>
+
+ <div class="section-title">
+  <h2>✨ More Entertainment</h2>
+  <span>COMING SOON</span>
+ </div>
 </main>
 
 <footer>
  <span><b>⌂</b>Home</span>
  <span><b>⌕</b>Explore</span>
  <span><b>🎮</b>Games</span>
- <a href="profile.html" style="color:inherit;text-decoration:none"><span><b>●</b>Profile</span></a>
+ <a href="profile.html" style="color:inherit;text-decoration:none">
+  <span><b>●</b>Profile</span>
+ </a>
 </footer>
 
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
@@ -206,18 +267,21 @@ const firebaseConfig = {
  appId: "1:192802425010:web:0601a75df75d98761ee1ab"
 };
 
-firebase.initializeApp(firebaseConfig);
-const auth = firebase.auth();
+if(!firebase.apps.length){
+ firebase.initializeApp(firebaseConfig);
+}
 
-const API_URL = "https://neon-reels-api.nishantkrspj9546.workers.dev";
+const auth=firebase.auth();
+const API_URL="https://neon-reels-api.nishantkrspj9546.workers.dev";
 
-let currentUser = null;
-let pendingReferral = "";
+let currentUser=null;
+let pendingReferral="";
 
 function message(txt){
  document.getElementById("loginMessage").textContent=txt;
 }
 
+/* SERVER API */
 async function apiRequest(path,method="GET",body=null){
  if(!currentUser) throw new Error("Please login first.");
 
@@ -233,10 +297,16 @@ async function apiRequest(path,method="GET",body=null){
  });
 
  let data;
- try{data=await res.json()}
- catch(e){throw new Error("Server returned an invalid response.")}
+ try{
+  data=await res.json();
+ }catch(e){
+  throw new Error("Server returned an invalid response.");
+ }
 
- if(!res.ok) throw new Error(data.error || "Server error");
+ if(!res.ok){
+  throw new Error(data.error || "Server error");
+ }
+
  return data;
 }
 
@@ -244,15 +314,25 @@ async function apiRequest(path,method="GET",body=null){
 async function registerUser(){
  const email=document.getElementById("authEmail").value.trim();
  const password=document.getElementById("authPassword").value;
+
  pendingReferral=document.getElementById("referralInput").value.trim();
 
- if(!email || !password){message("Enter email and password.");return}
- if(password.length<6){message("Password must be at least 6 characters.");return}
+ if(!email || !password){
+  message("Enter email and password.");
+  return;
+ }
+
+ if(password.length<6){
+  message("Password must be at least 6 characters.");
+  return;
+ }
 
  try{
   message("Creating account...");
   await auth.createUserWithEmailAndPassword(email,password);
- }catch(e){message(e.message)}
+ }catch(e){
+  message(e.message);
+ }
 }
 
 /* LOGIN */
@@ -260,38 +340,102 @@ async function loginUser(){
  const email=document.getElementById("authEmail").value.trim();
  const password=document.getElementById("authPassword").value;
 
- if(!email || !password){message("Enter email and password.");return}
+ if(!email || !password){
+  message("Enter email and password.");
+  return;
+ }
 
  try{
   message("Logging in...");
   await auth.signInWithEmailAndPassword(email,password);
- }catch(e){message(e.message)}
+ }catch(e){
+  message(e.message);
+ }
 }
 
 /* PASSWORD RESET */
 async function resetPassword(){
  const email=document.getElementById("authEmail").value.trim();
- if(!email){message("Enter email first.");return}
+
+ if(!email){
+  message("Enter email first.");
+  return;
+ }
 
  try{
   await auth.sendPasswordResetEmail(email);
   message("Password reset email sent.");
- }catch(e){message(e.message)}
+ }catch(e){
+  message(e.message);
+ }
 }
 
 /* REFERRAL COPY */
 async function copyReferral(){
  const code=document.getElementById("myReferral").textContent;
+
  try{
   await navigator.clipboard.writeText(code);
   message("Referral code copied!");
- }catch(e){message("Your referral code: "+code)}
+ }catch(e){
+  message("Your referral code: "+code);
+ }
 }
 
 /* LOGOUT */
 async function logoutUser(){
- try{await auth.signOut()}
- catch(e){message(e.message)}
+ try{
+  await auth.signOut();
+ }catch(e){
+  message(e.message);
+ }
+}
+
+/* DASHBOARD REFRESH */
+async function refreshDashboard(){
+ try{
+  message("Refreshing account...");
+
+  const result=await apiRequest("/api/profile","POST",{});
+  const p=result.profile;
+
+  if(!p) throw new Error("Profile not found.");
+
+  renderDashboard(p);
+
+  const referralData=await apiRequest("/api/referrals");
+
+  document.getElementById("referralCount").textContent=
+   Array.isArray(referralData.referrals)
+   ? referralData.referrals.length : 0;
+
+  message("Account refreshed successfully!");
+
+ }catch(e){
+  message("Refresh error: "+e.message);
+ }
+}
+
+/* DASHBOARD DISPLAY */
+function renderDashboard(p){
+ const balance=Number(p.balance || 0);
+ const spins=Number(p.total_spins || 0);
+ const wins=Number(p.total_wins || 0);
+
+ document.getElementById("serverBalance").textContent=
+  balance.toLocaleString("en-IN")+" PTS";
+
+ document.getElementById("totalSpins").textContent=
+  spins.toLocaleString("en-IN");
+
+ document.getElementById("totalWins").textContent=
+  wins.toLocaleString("en-IN");
+
+ document.getElementById("coins").textContent=
+  balance.toLocaleString("en-IN");
+
+ document.getElementById("playerId").textContent=p.player_id || "-";
+ document.getElementById("myReferral").textContent=p.referral_code || "-";
 }
 
 /* GAME FILTER */
@@ -299,29 +443,25 @@ let category="all";
 
 function setCategory(value,button){
  category=value;
- document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));
+
+ document.querySelectorAll(".tab").forEach(x=>{
+  x.classList.remove("active");
+ });
+
  button.classList.add("active");
  filterGames();
 }
 
 function filterGames(){
  const q=document.getElementById("search").value.toLowerCase();
+
  document.querySelectorAll(".game").forEach(game=>{
   const name=game.dataset.name;
   const cats=game.dataset.category.split(" ");
   const categoryMatch=category==="all" || cats.includes(category);
+
   game.hidden=!(categoryMatch && name.includes(q));
  });
-}
-
-/* LOCAL DISPLAY ONLY - NOT SERVER BALANCE */
-function updateCoins(){
- try{
-  const saved=localStorage.getItem("neon_balance");
-  if(saved!==null){
-   document.getElementById("coins").textContent=Math.max(0,Number(saved)||0);
-  }
- }catch(e){}
 }
 
 /* LOGIN SESSION */
@@ -336,8 +476,10 @@ auth.onAuthStateChanged(async user=>{
   authBox.hidden=false;
   lobby.hidden=true;
   headerBalance.hidden=true;
+
   document.getElementById("loginForm").hidden=false;
   document.getElementById("accountBox").hidden=true;
+
   message("Please login or signup.");
   return;
  }
@@ -350,35 +492,44 @@ auth.onAuthStateChanged(async user=>{
   });
 
   pendingReferral="";
+
   const p=result.profile;
 
-  if(!p) throw new Error("Profile data missing from server.");
+  if(!p){
+   throw new Error("Profile data missing from server.");
+  }
+
+  renderDashboard(p);
+
+  const referralData=await apiRequest("/api/referrals");
+
+  document.getElementById("referralCount").textContent=
+   Array.isArray(referralData.referrals)
+   ? referralData.referrals.length : 0;
+
+  document.getElementById("accountEmail").textContent=user.email || "";
 
   document.getElementById("loginForm").hidden=true;
   document.getElementById("accountBox").hidden=false;
-  document.getElementById("accountEmail").textContent=user.email || "";
-  document.getElementById("playerId").textContent=p.player_id || "-";
-  document.getElementById("myReferral").textContent=p.referral_code || "-";
-
-  const referralData=await apiRequest("/api/referrals");
-  document.getElementById("referralCount").textContent=
-   Array.isArray(referralData.referrals) ? referralData.referrals.length : 0;
 
   authBox.hidden=false;
   lobby.hidden=false;
   headerBalance.hidden=false;
-  updateCoins();
+
   message("Welcome to Neon Reels!");
 
  }catch(e){
   lobby.hidden=true;
   headerBalance.hidden=true;
   authBox.hidden=false;
+
   document.getElementById("loginForm").hidden=false;
   document.getElementById("accountBox").hidden=true;
+
   message("Account setup error: "+e.message);
  }
 });
 </script>
+
 </body>
 </html>
