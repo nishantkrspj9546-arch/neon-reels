@@ -544,6 +544,40 @@ function stopAuto(){
  $("message").textContent="AUTO SPIN STOPPED";
  update();
 }
+try{
+  const savedBalance = localStorage.getItem("neon_balance");
+  const savedBet = localStorage.getItem("neon_bet");
+  const savedWin = localStorage.getItem("neon_win");
+  const savedFreeSpins = localStorage.getItem("neon_freeSpins");
+  const savedHistory = localStorage.getItem("neon_history");
+
+  if(savedBalance !== null)
+    balance = Math.max(0, Number(savedBalance) || 0);
+
+  if(savedBet !== null)
+    bet = Math.max(1, Math.min(50, Number(savedBet) || 5));
+
+  if(savedWin !== null)
+    win = Math.max(0, Number(savedWin) || 0);
+
+  if(savedFreeSpins !== null)
+    freeSpins = Math.max(0, Number(savedFreeSpins) || 0);
+
+  if(savedHistory){
+    const parsed = JSON.parse(savedHistory);
+    if(Array.isArray(parsed)){
+      history = parsed.slice(0, 50);
+      $("historyList").innerHTML = "";
+      history.forEach(item => {
+        const div = document.createElement("div");
+        div.textContent = item;
+        $("historyList").appendChild(div);
+      });
+    }
+  }
+}catch(e){
+  console.log("Load error:", e);
+}
 
 update();
 </script>
