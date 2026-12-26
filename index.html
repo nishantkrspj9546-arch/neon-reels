@@ -110,9 +110,32 @@ footer b{display:block;font-size:21px;margin-bottom:5px;color:#39efa2}
  <div id="accountBox" hidden>
   <p id="accountEmail"></p>
   <p>Player ID: <span id="playerId">-</span></p>
-  <p>Referral Code: <span id="myReferral">-</span></p>
-  <p>Referrals: <span id="referralCount">0</span></p>
-  <button onclick="copyReferral()">COPY REFERRAL</button>
+ <p>Referrals: <span id="referralCount">0</span></p>
+
+<div class="dashboard">
+ <h3>📊 ACCOUNT DASHBOARD</h3>
+
+ <div class="stats-grid">
+  <div class="stat">
+   <small>VIRTUAL BALANCE</small>
+   <strong id="serverBalance">0 PTS</strong>
+  </div>
+
+  <div class="stat">
+   <small>TOTAL SPINS</small>
+   <strong id="totalSpins">0</strong>
+  </div>
+
+  <div class="stat">
+   <small>TOTAL WINS</small>
+   <strong id="totalWins">0</strong>
+  </div>
+ </div>
+
+ <button onclick="refreshDashboard()">REFRESH ACCOUNT</button>
+</div>
+
+<button onclick="copyReferral()">COPY REFERRAL</button>
   <button onclick="logoutUser()">LOGOUT</button>
  </div>
  <p id="loginMessage" aria-live="polite">Please login or signup.</p>
