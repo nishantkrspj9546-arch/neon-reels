@@ -2,20 +2,19 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Neon Reels V2</title>
-
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Neon Reels V3</title>
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;color:#ffe8a0;text-align:center;
+ margin:0;color:#ffe9a2;text-align:center;
  font-family:Arial,sans-serif;
- background:radial-gradient(#9b3210,#240700 80%);
+ background:radial-gradient(#9c3511,#260700 80%);
 }
 header{
  background:#252b2b;padding:13px;
  display:flex;justify-content:space-between;
- align-items:center;font-weight:bold;
+ font-weight:bold;
 }
 .machine{max-width:440px;margin:auto;padding:10px}
 h1{
@@ -23,9 +22,9 @@ h1{
  text-shadow:2px 3px 5px #7a1800;
 }
 .wheelbox{
- border:9px ridge #ffc52d;border-radius:50%;
  width:min(280px,85vw);height:min(280px,85vw);
  margin:15px auto;padding:7px;
+ border:9px ridge #ffc52d;border-radius:50%;
  background:#175c17;box-shadow:0 0 25px #ffbd24;
  position:relative;
 }
@@ -34,72 +33,73 @@ canvas{width:100%;height:100%}
  position:absolute;top:-15px;left:calc(50% - 15px);
  border-left:15px solid transparent;
  border-right:15px solid transparent;
- border-top:30px solid #fff000;z-index:2;
+ border-top:30px solid yellow;z-index:2;
 }
 .bars{
  background:linear-gradient(90deg,#7b2600,#f8b52b,#762000);
- color:white;border:4px ridge gold;padding:9px;
- margin:8px 0;font-size:15px;font-weight:bold;
- text-shadow:1px 2px 3px black;
+ border:4px ridge gold;padding:9px;margin:8px 0;
+ color:white;font-weight:bold;text-shadow:1px 2px 3px black;
 }
 .reels{
  display:grid;grid-template-columns:repeat(4,1fr);
  gap:4px;background:#d89a24;
- border:6px ridge gold;padding:6px;margin-top:12px;
+ border:6px ridge gold;padding:6px;
 }
 .reel{
- height:120px;background:linear-gradient(#064b19,#19d84a,#064b19);
- border:4px ridge #ffd64d;border-radius:7px;
- color:#fff36a;font-size:35px;font-weight:900;
+ height:115px;
  display:flex;align-items:center;justify-content:center;
+ background:linear-gradient(#064b19,#19d84a,#064b19);
+ border:4px ridge #ffd64d;border-radius:7px;
+ color:#fff36a;font-size:30px;font-weight:900;
  text-shadow:2px 3px 3px #222;
- box-shadow:inset 0 0 15px #001b08,0 0 8px gold;
+ box-shadow:inset 0 0 15px #001b08;
 }
-.reel.spin{animation:reelSpin .12s linear infinite}
-@keyframes reelSpin{
- 0%{transform:rotateX(0deg)}
+.reel.spin{animation:roll .12s linear infinite}
+@keyframes roll{
+ 0%{transform:rotateX(0)}
  50%{transform:rotateX(180deg)}
  100%{transform:rotateX(360deg)}
 }
-.reel.win-effect{animation:winGlow .5s ease-in-out 3}
-@keyframes winGlow{
- 0%,100%{box-shadow:0 0 10px gold;transform:scale(1)}
- 50%{box-shadow:0 0 35px #fff000;transform:scale(1.08)}
+.reel.win-effect{animation:glow .5s ease-in-out 3}
+@keyframes glow{
+ 50%{box-shadow:0 0 35px yellow;transform:scale(1.08)}
 }
-.win{font-size:22px;margin:20px}
+.win{font-size:22px;margin:18px}
 button{
  border:3px solid #ffdf58;border-radius:30px;
- padding:12px 18px;font-size:16px;font-weight:bold;
+ padding:11px 15px;font-size:15px;font-weight:bold;
  background:linear-gradient(#ffe85b,#e48b00);
- color:#4a1800;margin:5px;
+ color:#4a1800;margin:4px;
 }
-button:disabled{opacity:.5}
+button:disabled{opacity:.45}
 .spinbtn{
- width:112px;height:112px;border-radius:50%;
+ width:110px;height:110px;border-radius:50%;
  font-size:23px;background:radial-gradient(#9dff52,#079a16);
  color:white;border:7px ridge gold;
  box-shadow:0 0 20px #6cff25;
 }
 .controls{margin:12px}
 .small{font-size:12px;color:#ffd98c}
-#wheelPanel{display:none}
+.panel{
+ background:#320e05;border:2px solid gold;
+ padding:12px;margin:12px 0;
+}
+#historyList{font-size:13px;line-height:1.8}
 #celebration{
  display:none;position:fixed;inset:0;background:#000d;
  z-index:99;align-items:center;justify-content:center;
- flex-direction:column;color:#ffe45c;font-size:35px;
- font-weight:bold;text-shadow:0 0 20px gold;
+ flex-direction:column;color:#ffe45c;
+ font-size:32px;font-weight:bold;
+ text-shadow:0 0 20px gold;
 }
-#history{
- background:#320e05;border:1px solid gold;
- padding:10px;margin-top:15px;font-size:13px;
-}
+#wheelPanel{display:none}
 </style>
 </head>
 
 <body>
 <header>
- <span>‹　⟳</span>
- <span>⭐ NEON REELS</span>
+ <span>‹ ⟳</span>
+ <span>⭐ NEON REELS V3</span>
  <span>DEMO</span>
 </header>
 
@@ -111,13 +111,13 @@ button:disabled{opacity:.5}
  <canvas id="wheel" width="500" height="500"></canvas>
 </div>
 
-<div class="bars">BET 5 UNLOCK SCATTER</div>
-<div class="bars">2x　5x　RESPIN　SPECIAL REEL</div>
+<div class="bars">WILD = SUBSTITUTE SYMBOL</div>
+<div class="bars">2x | 5x | RESPIN | SCATTER</div>
 
 <div class="reels">
  <div class="reel" id="r1">1</div>
  <div class="reel" id="r2">5</div>
- <div class="reel" id="r3">1</div>
+ <div class="reel" id="r3">7</div>
  <div class="reel" id="r4">2x</div>
 </div>
 
@@ -129,27 +129,44 @@ button:disabled{opacity:.5}
  <button onclick="changeBet(1)">+</button>
 </div>
 
-<button class="spinbtn" id="spin" onclick="spin()">SPIN</button>
+<button class="spinbtn" id="spinBtn" onclick="spin()">SPIN</button>
 
 <div>
  <button id="respinBtn" onclick="respin()" disabled>RESPIN</button>
+ <button id="autoBtn" onclick="startAuto()">AUTO 10</button>
+</div>
+
+<div>
  <button onclick="bonus()">BONUS</button>
+ <button id="soundBtn" onclick="toggleSound()">SOUND ON</button>
 </div>
 
 <div class="win">
  BALANCE: <span id="balance">1000</span> PTS
 </div>
-
+<div class="small">
+ FREE SPINS: <span id="freeSpins">0</span>
+</div>
 <div class="small" id="message">
 Virtual points only · No cash value
 </div>
 
-<div id="wheelPanel">
- <h2>🎉 LUCKY WHEEL BONUS</h2>
+<div id="wheelPanel" class="panel">
+ <h2>🎉 LUCKY WHEEL</h2>
  <button id="wheelBtn" onclick="spinWheel()">SPIN WHEEL</button>
 </div>
 
-<div id="history">
+<div class="panel">
+ <b>PAYTABLE</b>
+ <p>Three matching symbols = 20x Bet</p>
+ <p>Two matching symbols = 3x Bet</p>
+ <p>Three Wilds = 50x Bet</p>
+ <p>Two Scatter = 2x Bet + 2 Free Spins</p>
+ <p>Three Scatter = 5x Bet + 5 Free Spins</p>
+ <p>Multiplier: 2x / 5x</p>
+</div>
+
+<div class="panel">
  <b>GAME HISTORY</b>
  <div id="historyList">No spins yet</div>
 </div>
@@ -162,7 +179,7 @@ Virtual points only · No cash value
 </div>
 
 <script>
-const symbols=["1","5","0","J","7","9"];
+const symbols=["1","5","7","9","J","W","S"];
 const effects=["2x","5x","RESPIN","SCATTER"];
 const prizes=[25,50,75,100,150,250,500,1000];
 
@@ -174,6 +191,11 @@ let lastEffect="2x";
 let busy=false;
 let bonusReady=false;
 let scatterReady=false;
+let freeSpins=0;
+let autoRemaining=0;
+let autoRunning=false;
+let soundOn=true;
+let audioContext=null;
 let history=[];
 
 const $=id=>document.getElementById(id);
@@ -182,8 +204,10 @@ function update(){
  $("balance").textContent=balance;
  $("bet").textContent=bet;
  $("win").textContent=win;
+ $("freeSpins").textContent=freeSpins;
  $("respinBtn").disabled=!bonusReady||busy;
- $("spin").disabled=busy;
+ $("spinBtn").disabled=busy;
+ $("autoBtn").disabled=busy;
 }
 
 function random(a){
@@ -191,32 +215,59 @@ function random(a){
 }
 
 function changeBet(n){
- if(busy)return;
+ if(busy||autoRunning)return;
  bet=Math.max(1,Math.min(50,bet+n));
  update();
 }
 
 function addHistory(text){
  history.unshift(text);
- history=history.slice(0,6);
+ history=history.slice(0,8);
  $("historyList").innerHTML=
  history.map(x=>"<div>"+x+"</div>").join("");
 }
 
-function spin(){
+function playSound(freq=700){
+ if(!soundOn)return;
+ try{
+  audioContext=audioContext||new AudioContext();
+  const osc=audioContext.createOscillator();
+  const gain=audioContext.createGain();
+  osc.frequency.value=freq;
+  gain.gain.value=.06;
+  osc.connect(gain);
+  gain.connect(audioContext.destination);
+  osc.start();
+  osc.stop(audioContext.currentTime+.2);
+ }catch(e){}
+}
+
+function toggleSound(){
+ soundOn=!soundOn;
+ $("soundBtn").textContent=soundOn?"SOUND ON":"SOUND OFF";
+}
+
+function spin(autoMode=false){
  if(busy)return;
- if(balance<bet){
+
+ const usingFree=freeSpins>0;
+
+ if(!usingFree && balance<bet){
   $("message").textContent="Not enough virtual points!";
+  stopAuto();
   return;
  }
 
- balance-=bet;
+ if(usingFree)freeSpins--;
+ else balance-=bet;
+
  win=0;
  busy=true;
  bonusReady=false;
  scatterReady=false;
  $("wheelPanel").style.display="none";
  update();
+ playSound(450);
 
  const ids=["r1","r2","r3","r4"];
  ids.forEach(id=>$(id).classList.add("spin"));
@@ -235,19 +286,47 @@ function spin(){
   ids.forEach(id=>$(id).classList.remove("spin"));
 
   calculate();
+
   busy=false;
   update();
- },1400);
+
+  if(autoMode && autoRunning){
+   autoRemaining--;
+   if(autoRemaining>0){
+    setTimeout(()=>runAuto(),2200);
+   }else{
+    stopAuto();
+   }
+  }
+ },1300);
 }
 
 function calculate(){
- const [a,b,c]=lastNumbers.map(Number);
+ const nums=lastNumbers;
+ const scatterCount=nums.filter(x=>x==="S").length;
+ const wildCount=nums.filter(x=>x==="W").length;
+
  let payout=0;
 
- if(a===b&&b===c){
-  payout=bet*20;
- }else if(a===b||b===c||a===c){
-  payout=bet*3;
+ if(wildCount===3){
+  payout=bet*50;
+ }else{
+  const normal=nums.filter(x=>x!=="W"&&x!=="S");
+  const unique=[...new Set(normal)];
+
+  if(scatterCount===3){
+   freeSpins+=5;
+   payout=bet*5;
+  }else if(scatterCount===2){
+   freeSpins+=2;
+   payout=bet*2;
+  }else if(unique.length===1 && normal.length>0){
+   payout=bet*20;
+  }else if(normal.length>=2 && unique.length===1){
+   payout=bet*3;
+  }else if(wildCount>=1 && normal.length>=1){
+   payout=bet*3;
+  }
  }
 
  const multiplier=
@@ -263,9 +342,15 @@ function calculate(){
  $("wheelPanel").style.display=
   scatterReady?"block":"none";
 
- $("message").textContent=win>0?
+ let msg=win>0?
   "YOU WON "+win+" POINTS!":
   "NO WIN - TRY AGAIN!";
+
+ if(scatterCount>=2){
+  msg+=" FREE SPINS UNLOCKED!";
+ }
+
+ $("message").textContent=msg;
 
  if(win>0){
   ["r1","r2","r3","r4"].forEach(id=>{
@@ -273,11 +358,11 @@ function calculate(){
    setTimeout(()=>$(id).classList.remove("win-effect"),1500);
   });
   showCelebration(win);
+  playSound(900);
  }
 
  addHistory(
-  lastNumbers.join("-")+" | "+lastEffect+
-  " | Win: "+win
+  nums.join("-")+" | "+lastEffect+" | "+win+" pts"
  );
 
  update();
@@ -304,19 +389,20 @@ function respin(){
 
   lastEffect="2x";
   $("r4").textContent="2x";
-
   busy=false;
+
   calculate();
   $("message").textContent="RESPIN COMPLETED!";
   update();
- },1100);
+ },1000);
 }
 
 function bonus(){
  if(busy||!scatterReady){
-  $("message").textContent=
-   "Collect SCATTER to unlock Lucky Wheel!";
+  $("message").textContent="Get SCATTER to unlock Wheel!";
+  return;
  }
+ spinWheel();
 }
 
 const canvas=$("wheel");
@@ -327,8 +413,7 @@ function drawWheel(rotation=0){
  ctx.clearRect(0,0,500,500);
 
  prizes.forEach((p,i)=>{
-  let a=rotation+i*2*Math.PI/prizes.length;
-
+  const a=rotation+i*2*Math.PI/prizes.length;
   ctx.beginPath();
   ctx.moveTo(cx,cy);
   ctx.arc(cx,cy,r,a,a+2*Math.PI/prizes.length);
@@ -337,7 +422,6 @@ function drawWheel(rotation=0){
   ctx.fillStyle=[
    "#f8d64a","#0c9a27","#d32b17","#ffe875"
   ][i%4];
-
   ctx.fill();
   ctx.strokeStyle="#ffce38";
   ctx.lineWidth=7;
@@ -366,7 +450,6 @@ function drawWheel(rotation=0){
  ctx.textAlign="center";
  ctx.fillText("★",cx,cy+14);
 }
-
 drawWheel();
 
 function spinWheel(){
@@ -379,36 +462,29 @@ function spinWheel(){
  const index=Math.floor(Math.random()*prizes.length);
  const prize=prizes[index];
  const segment=2*Math.PI/prizes.length;
- const target=5*2*Math.PI+
-  (2*Math.PI-index*segment);
+ const target=5*2*Math.PI+(2*Math.PI-index*segment);
 
  const start=performance.now();
  const duration=4000;
 
  function animate(now){
-  const progress=Math.min((now-start)/duration,1);
-  const eased=1-Math.pow(1-progress,4);
-
+  const p=Math.min((now-start)/duration,1);
+  const eased=1-Math.pow(1-p,4);
   drawWheel(target*eased);
 
-  if(progress<1){
+  if(p<1){
    requestAnimationFrame(animate);
   }else{
    balance+=prize;
    win=prize;
-
-   $("message").textContent=
-    "BONUS WIN: "+prize+" POINTS!";
-
+   $("message").textContent="WHEEL BONUS: "+prize+" POINTS!";
    $("wheelPanel").style.display="none";
-   addHistory("Lucky Wheel | Bonus: "+prize);
-
+   addHistory("Lucky Wheel: "+prize+" pts");
    busy=false;
    update();
    showCelebration(prize);
   }
  }
-
  requestAnimationFrame(animate);
 }
 
@@ -418,22 +494,40 @@ function showCelebration(amount){
   "+"+amount+" VIRTUAL POINTS";
  $("celebration").style.display="flex";
 
- try{
-  const audio=new AudioContext();
-  const oscillator=audio.createOscillator();
-  const gain=audio.createGain();
-  oscillator.type="sine";
-  oscillator.frequency.value=700;
-  gain.gain.value=0.08;
-  oscillator.connect(gain);
-  gain.connect(audio.destination);
-  oscillator.start();
-  oscillator.stop(audio.currentTime+0.3);
- }catch(e){}
+ if(autoRunning){
+  setTimeout(closeCelebration,1300);
+ }
 }
 
 function closeCelebration(){
  $("celebration").style.display="none";
+}
+
+function startAuto(){
+ if(busy||autoRunning)return;
+ autoRemaining=10;
+ autoRunning=true;
+ $("message").textContent="AUTO SPIN STARTED";
+ runAuto();
+}
+
+function runAuto(){
+ if(!autoRunning)return;
+
+ if(freeSpins<=0 && balance<bet){
+  stopAuto();
+  $("message").textContent="Auto stopped: balance low";
+  return;
+ }
+
+ spin(true);
+}
+
+function stopAuto(){
+ autoRunning=false;
+ autoRemaining=0;
+ $("message").textContent="AUTO SPIN STOPPED";
+ update();
 }
 
 update();
