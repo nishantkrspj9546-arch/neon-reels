@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#260700">
-<title>Neon Reels V13</title>
+<title>Neon Reels V14</title>
 
 <style>
 *{box-sizing:border-box}
@@ -107,7 +107,7 @@ input{
 
 <header>
  <span>‹ ⟳</span>
- <span>⭐ NEON REELS V13</span>
+ <span>⭐ NEON REELS V14</span>
  <span>DEMO</span>
 </header>
 
@@ -588,13 +588,18 @@ async function spin() {
  const ids = ["r1","r2","r3","r4"];
 
  try {
-  // Server generates the result and updates the balance.
   const data = await apiRequest("/api/spin","POST",{
    requestId: crypto.randomUUID()
   });
 
   const result = data.result;
   updateProfile(data.profile);
+
+  // MISS ke liye hamesha 000 display hoga.
+  const displayNumbers =
+   result.effect === "MISS"
+   ? [0,0,0]
+   : result.numbers;
 
   startReelAnimation(ids);
   playSound(450);
@@ -604,7 +609,9 @@ async function spin() {
   await new Promise(resolve => setTimeout(resolve,1300));
 
   stopReelAnimation(ids);
-  showNumbers(result.numbers);
+
+  // Updated number display
+  showNumbers(displayNumbers);
 
   $("r4").textContent = result.effect;
   $("wheelPanel").style.display = "none";
@@ -616,7 +623,9 @@ async function spin() {
    await new Promise(resolve => setTimeout(resolve,1300));
 
    stopReelAnimation(["r1","r2","r3"]);
-   showNumbers(result.numbers);
+
+   // RESPIN ke baad bhi correct display
+   showNumbers(displayNumbers);
   }
 
   if (result.effect === "SCATTER") {
@@ -626,7 +635,7 @@ async function spin() {
    await animateWheel(result.wheelPrize);
 
    $("wheelMessage").textContent =
-    "NUMBER " + result.numbers.join("") +
+    "NUMBER " + displayNumbers.join("") +
     " + WHEEL " + result.wheelPrize +
     " = " + result.payout;
   }
@@ -656,13 +665,16 @@ async function spin() {
    playSound(180);
   }
 
+  // History mein bhi MISS ka result 000 dikhega.
   addHistory(
-   result.numbers.join("") + " | " +
+   displayNumbers.join("") + " | " +
    result.effect + " | " + win + " pts"
   );
 
  } catch(error) {
   $("message").textContent = error.message;
+  // Error aane par auto-spin band hoga.
+  stopAuto();
  } finally {
   busy = false;
   update();
