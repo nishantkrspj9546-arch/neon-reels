@@ -1,267 +1,306 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Neon Reels</title>
-  <link rel="stylesheet" href="style.css">
-
 <style>
-* {
-  box-sizing: border-box;
+*{box-sizing:border-box}
+body{
+ margin:0;color:#ffe8a0;text-align:center;
+ font-family:Arial,sans-serif;
+ background:radial-gradient(#8b260c,#240700 75%);
 }
-
-body {
-  margin: 0;
-  background: #101126;
-  color: white;
-  font-family: Arial, sans-serif;
+header{
+ background:#252b2b;padding:15px;
+ display:flex;justify-content:space-between;
+ align-items:center;font-weight:bold;
 }
-
-header {
-  text-align: center;
-  padding: 22px;
-  color: #ffd66b;
-  font-size: 25px;
-  font-weight: bold;
+h1{
+ color:#ffdf55;text-shadow:2px 3px 5px #7a1800;
+ font-size:30px;margin:15px;
 }
-
-.container {
-  max-width: 450px;
-  margin: auto;
-  padding: 15px;
+.machine{
+ max-width:440px;margin:auto;padding:12px;
 }
-
-.card {
-  background: #211e3b;
-  padding: 20px;
-  border-radius: 18px;
-  margin-bottom: 15px;
+.wheelbox{
+ border:9px ridge #ffc52d;border-radius:50%;
+ width:280px;height:280px;margin:15px auto;
+ padding:8px;background:#175c17;
+ box-shadow:0 0 25px #ffbd24;
+ position:relative;
 }
-
-.balance {
-  color: #ffd66b;
-  font-size: 25px;
-  font-weight: bold;
+canvas{width:100%;height:100%}
+.pointer{
+ position:absolute;top:-15px;left:calc(50% - 15px);
+ border-left:15px solid transparent;
+ border-right:15px solid transparent;
+ border-top:30px solid #fff000;
+ z-index:2;
 }
-
-.reels {
-  display: flex;
-  gap: 10px;
-  margin: 25px 0;
+.bars{
+ background:linear-gradient(90deg,#7b2600,#f8b52b,#762000);
+ color:white;border:4px ridge gold;
+ padding:10px;margin:8px 0;
+ font-size:17px;font-weight:bold;
+ text-shadow:1px 2px 3px black;
 }
-
-.reel {
-  flex: 1;
-  background: linear-gradient(#fff1bd,#e6a43c);
-  color: #20142e;
-  padding: 25px 5px;
-  text-align: center;
-  font-size: 45px;
-  font-weight: bold;
-  border-radius: 13px;
+.reels{
+ display:grid;grid-template-columns:repeat(4,1fr);
+ gap:4px;background:#d89a24;
+ border:6px ridge gold;padding:6px;
+ margin-top:12px;
 }
-
-button {
-  width: 100%;
-  padding: 15px;
-  border: none;
-  border-radius: 12px;
-  background: linear-gradient(90deg,#ffdb72,#ff9838);
-  font-weight: bold;
-  font-size: 16px;
-  cursor: pointer;
+.reel{
+ height:125px;background:linear-gradient(#087d27,#00d44b,#07551a);
+ border:2px solid #f8d65b;
+ color:#ffe26a;font-size:35px;font-weight:bold;
+ display:flex;align-items:center;justify-content:center;
+ text-shadow:2px 3px 3px #222;
 }
-
-.secondary {
-  background: #51416f;
-  color: white;
-  margin-top: 10px;
+.reel.spin{animation:shake .12s infinite}
+@keyframes shake{
+ 0%{transform:translateY(-5px)}
+ 50%{transform:translateY(5px)}
+ 100%{transform:translateY(-5px)}
 }
-
-.result {
-  text-align: center;
-  padding: 15px;
-  color: #ffd66b;
-  font-weight: bold;
+.win{font-size:23px;margin:22px}
+button{
+ border:3px solid #ffdf58;border-radius:30px;
+ padding:12px 18px;font-size:17px;font-weight:bold;
+ background:linear-gradient(#ffe85b,#e48b00);
+ color:#4a1800;margin:5px;
 }
-
-.wheel {
-  font-size: 65px;
-  text-align: center;
-  padding: 10px;
+.spinbtn{
+ width:115px;height:115px;border-radius:50%;
+ font-size:25px;background:radial-gradient(#9dff52,#079a16);
+ color:#fff;border:7px ridge gold;
+ box-shadow:0 0 20px #6cff25;
 }
-
-.history {
-  color: #d8caff;
-  font-size: 14px;
-  line-height: 2;
-}
+.controls{margin:12px}
+.small{font-size:13px;color:#ffd98c}
+#wheelPanel{display:none}
 </style>
 </head>
-
 <body>
+<header>
+ <span>‹　⟳</span>
+ <span>⭐ NEON REELS</span>
+ <span>DEMO</span>
+</header>
 
-<header>✦ NEON REELS ✦</header>
+<div class="machine">
+<h1>NEON REELS</h1>
 
-<div class="container">
-
-<div class="card">
-  <p>YOUR VIRTUAL BALANCE</p>
-  <div class="balance" id="balance">1000 Points</div>
+<div class="wheelbox">
+ <div class="pointer"></div>
+ <canvas id="wheel" width="500" height="500"></canvas>
 </div>
 
-<div class="card">
+<div class="bars">BET 5 UNLOCK SCATTER</div>
+<div class="bars">BET 1 UNLOCK 2x　5x　RESPIN</div>
 
-  <h3>NUMBER REELS</h3>
-
-  <div class="reels">
-    <div class="reel" id="r1">7</div>
-    <div class="reel" id="r2">2</div>
-    <div class="reel" id="r3">9</div>
-  </div>
-
-  <button onclick="spin()">SPIN REELS</button>
-
-  <div class="result" id="result">
-    Welcome to Neon Reels!
-  </div>
-
+<div class="reels">
+ <div class="reel" id="r1">1</div>
+ <div class="reel" id="r2">5</div>
+ <div class="reel" id="r3">1</div>
+ <div class="reel" id="r4">2x</div>
 </div>
 
-<div class="card">
+<div class="win">WIN: <span id="win">0</span></div>
 
-  <h3>🎡 BONUS WHEEL</h3>
-
-  <div class="wheel">🎡</div>
-
-  <button class="secondary" onclick="bonus()">
-    SPIN BONUS
-  </button>
-
-  <div class="result" id="bonusResult"></div>
-
+<div class="controls">
+ <button onclick="changeBet(-1)">−</button>
+ BET <span id="bet">5</span>
+ <button onclick="changeBet(1)">+</button>
 </div>
 
-<div class="card">
-  <h3>ROUND HISTORY</h3>
-  <div class="history" id="history">
-    No rounds yet
-  </div>
+<button class="spinbtn" id="spin" onclick="spin()">SPIN</button>
+<div>
+ <button onclick="respin()">RESPIN</button>
+ <button onclick="bonus()">BONUS</button>
 </div>
 
+<div class="win">
+ BALANCE: <span id="balance">1000</span> PTS
+</div>
+<div class="small" id="message">
+ Virtual points only · No cash value
+</div>
+
+<div id="wheelPanel">
+ <h2>LUCKY WHEEL BONUS</h2>
+ <button onclick="spinWheel()">SPIN WHEEL</button>
+</div>
 </div>
 
 <script>
+const symbols=["1","5","0","J","7","9"];
+const effects=["2x","5x","RESPIN","SCATTER"];
+const prizes=[25,50,75,100,150,250,500,1000];
+let balance=1000,bet=5,win=0;
+let lastNumbers=[],lastEffect="2x";
+let busy=false,bonusReady=false,scatterReady=false;
 
-let balance = 1000;
-let spinning = false;
-let bonusUsed = false;
+const $=id=>document.getElementById(id);
+function update(){
+ $("balance").textContent=balance;
+ $("bet").textContent=bet;
+ $("win").textContent=win;
+}
+function changeBet(n){
+ if(busy)return;
+ bet=Math.max(1,Math.min(50,bet+n));
+ update();
+}
+function random(a){return a[Math.floor(Math.random()*a.length)]}
 
-function updateBalance() {
-  document.getElementById("balance").innerText =
-    balance + " Points";
+function spin(){
+ if(busy)return;
+ if(balance<bet){
+  $("message").textContent="Not enough virtual points!";
+  return;
+ }
+ balance-=bet;
+ win=0;
+ busy=true;
+ bonusReady=false;
+ scatterReady=false;
+ $("wheelPanel").style.display="none";
+ update();
+
+ let ids=["r1","r2","r3","r4"];
+ ids.forEach(id=>$(id).classList.add("spin"));
+
+ setTimeout(()=>{
+  lastNumbers=[random(symbols),random(symbols),random(symbols)];
+  lastEffect=random(effects);
+
+  lastNumbers.forEach((v,i)=>$(ids[i]).textContent=v);
+  $( "r4").textContent=lastEffect;
+
+  ids.forEach(id=>$(id).classList.remove("spin"));
+
+  calculate();
+  busy=false;
+  update();
+ },1400);
 }
 
-function randomNumber() {
-  return Math.floor(Math.random() * 10);
+function calculate(){
+ let digits=lastNumbers.map(Number);
+ let nums=digits.filter(n=>Number.isFinite(n));
+ let multiplier=lastEffect==="5x"?5:
+                lastEffect==="2x"?2:1;
+ let base=0;
+
+ // Original demo scoring rule:
+ // Three equal numbers = 100 points.
+ // Two equal numbers = 20 points.
+ if(nums.length===3){
+  if(nums[0]===nums[1]&&nums[1]===nums[2])base=100;
+  else if(nums[0]===nums[1]||
+          nums[1]===nums[2]||
+          nums[0]===nums[2])base=20;
+ }
+ win=base*multiplier;
+
+ if(lastEffect==="SCATTER"){
+  scatterReady=true;
+  $("wheelPanel").style.display="block";
+ }
+ if(lastEffect==="RESPIN")bonusReady=true;
+
+ balance+=win;
+ $("message").textContent=win?
+ "You won "+win+" virtual points!":
+ "No win this round. Try again!";
+ update();
 }
 
-function spin() {
+function respin(){
+ if(busy||!bonusReady)return;
+ bonusReady=false;
+ busy=true;
+ let ids=["r1","r2","r3"];
+ ids.forEach(id=>$(id).classList.add("spin"));
+ setTimeout(()=>{
+  let old=lastNumbers.slice();
+  lastNumbers=[random(symbols),random(symbols),random(symbols)];
+  lastNumbers.forEach((v,i)=>{
+   $(ids[i]).textContent=v;
+  });
+  ids.forEach(id=>$(id).classList.remove("spin"));
+  busy=false;
+  calculate();
+  $("message").textContent="Respin completed!";
+ },1000);
+}
 
-  if (spinning) return;
+function bonus(){
+ if(busy||scatterReady)return;
+ $("message").textContent=
+ "Collect Scatter to unlock the Lucky Wheel!";
+}
 
-  if (balance < 10) {
-    document.getElementById("result").innerText =
-      "Not enough virtual points!";
-    return;
+const canvas=$("wheel");
+const ctx=canvas.getContext("2d");
+function drawWheel(rotation=0){
+ const cx=250,cy=250,r=235;
+ ctx.clearRect(0,0,500,500);
+ prizes.forEach((p,i)=>{
+  let a=rotation+i*2*Math.PI/prizes.length;
+  ctx.beginPath();
+  ctx.moveTo(cx,cy);
+  ctx.arc(cx,cy,r,a,a+2*Math.PI/prizes.length);
+  ctx.closePath();
+  ctx.fillStyle=["#f8d64a","#0c9a27","#d32b17","#ffe875"][i%4];
+  ctx.fill();
+  ctx.strokeStyle="#ffce38";
+  ctx.lineWidth=7;ctx.stroke();
+  ctx.save();
+  ctx.translate(cx,cy);
+  ctx.rotate(a+Math.PI/prizes.length);
+  ctx.fillStyle="#103b13";
+  ctx.font="bold 32px Arial";
+  ctx.textAlign="center";
+  ctx.fillText(p,145,10);
+  ctx.restore();
+ });
+ ctx.beginPath();ctx.arc(cx,cy,42,0,Math.PI*2);
+ ctx.fillStyle="#e9a800";ctx.fill();
+ ctx.strokeStyle="#fff17b";ctx.lineWidth=8;ctx.stroke();
+ ctx.fillStyle="#fff";ctx.font="bold 40px Arial";
+ ctx.textAlign="center";ctx.fillText("$",cx,cy+14);
+}
+drawWheel();
+
+function spinWheel(){
+ if(busy||!scatterReady)return;
+ busy=true;
+ scatterReady=false;
+ let prize=random(prizes);
+ let target=prizes.indexOf(prize);
+ let rotation=Math.PI*2*5+
+  (2*Math.PI-target*2*Math.PI/prizes.length);
+ let start=performance.now();
+ let duration=3500;
+ function animate(now){
+  let t=Math.min((now-start)/duration,1);
+  let eased=1-Math.pow(1-t,4);
+  drawWheel(rotation*eased);
+  if(t<1)requestAnimationFrame(animate);
+  else{
+   balance+=prize;
+   win=prize;
+   $("wheelPanel").style.display="none";
+   $("message").textContent=
+    "Lucky Wheel reward: "+prize+" virtual points!";
+   busy=false;update();
   }
-
-  spinning = true;
-  bonusUsed = false;
-  balance -= 10;
-  updateBalance();
-
-  let count = 0;
-
-  let animation = setInterval(() => {
-
-    document.getElementById("r1").innerText = randomNumber();
-    document.getElementById("r2").innerText = randomNumber();
-    document.getElementById("r3").innerText = randomNumber();
-
-    count++;
-
-    if (count >= 15) {
-
-      clearInterval(animation);
-
-      let a = randomNumber();
-      let b = randomNumber();
-      let c = randomNumber();
-
-      document.getElementById("r1").innerText = a;
-      document.getElementById("r2").innerText = b;
-      document.getElementById("r3").innerText = c;
-
-      let reward = 0;
-
-      if (a === b && b === c) {
-        reward = 80;
-      } else if (a === b || b === c || a === c) {
-        reward = 20;
-      }
-
-      balance += reward;
-      updateBalance();
-
-      document.getElementById("result").innerText =
-        reward > 0
-        ? "Congratulations! +" + reward + " Points"
-        : "No Match! Try Again";
-
-      let history = document.getElementById("history");
-
-      if (history.innerText === "No rounds yet") {
-        history.innerText = "";
-      }
-
-      history.innerHTML =
-        a + " | " + b + " | " + c +
-        " — " + reward + " points<br>" +
-        history.innerHTML;
-
-      spinning = false;
-    }
-
-  }, 100);
-
+ }
+ requestAnimationFrame(animate);
 }
-
-function bonus() {
-
-  if (bonusUsed) {
-    document.getElementById("bonusResult").innerText =
-      "Bonus already used!";
-    return;
-  }
-
-  bonusUsed = true;
-
-  let rewards = [10, 20, 30, 50];
-  let reward = rewards[
-    Math.floor(Math.random() * rewards.length)
-  ];
-
-  balance += reward;
-  updateBalance();
-
-  document.getElementById("bonusResult").innerText =
-    "You received +" + reward + " Virtual Points!";
-}
-
+update();
 </script>
-
 </body>
 </html>
