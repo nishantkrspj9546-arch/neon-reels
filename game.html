@@ -104,7 +104,40 @@ button:disabled{opacity:.45}
  <span>⭐ NEON REELS V10</span>
  <span>DEMO</span>
 </header>
+<div class="panel" id="authPanel">
+  <h2>⭐ NEON REELS ACCOUNT</h2>
 
+  <div id="loginForm">
+    <input id="authEmail" type="email"
+      placeholder="Email address"
+      style="width:90%;padding:12px;margin:6px">
+
+    <input id="authPassword" type="password"
+      placeholder="Password"
+      style="width:90%;padding:12px;margin:6px">
+
+    <input id="referralInput" type="text"
+      placeholder="Referral code (optional)"
+      style="width:90%;padding:12px;margin:6px">
+
+    <button onclick="registerUser()">SIGN UP</button>
+    <button onclick="loginUser()">LOGIN</button>
+    <button onclick="resetPassword()">FORGOT PASSWORD</button>
+  </div>
+
+  <div id="accountInfo" style="display:none">
+    <h3 id="playerEmail"></h3>
+    <p>PLAYER ID: <span id="playerId">-</span></p>
+    <p>REFERRAL CODE: <span id="myReferral">-</span></p>
+    <p>REFERRAL COUNT: <span id="referralCount">0</span></p>
+    <button onclick="copyReferral()">COPY REFERRAL</button>
+    <button onclick="logoutUser()">LOGOUT</button>
+  </div>
+
+  <p id="authMessage" class="small">
+    Login to access your player account.
+  </p>
+</div>
 <div class="machine">
 <h1>NEON REELS</h1>
 
