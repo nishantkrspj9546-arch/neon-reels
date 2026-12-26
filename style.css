@@ -1,0 +1,114 @@
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(circle at top, #352052, #101126 65%);
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  text-align: center;
+  padding: 25px 10px;
+  font-size: 28px;
+  font-weight: 900;
+  color: #ffd66b;
+  text-shadow: 0 0 15px #ff9d39;
+}
+
+.container {
+  max-width: 450px;
+  margin: auto;
+  padding: 15px;
+}
+
+.card {
+  background: linear-gradient(145deg,#292344,#19172f);
+  border: 1px solid #51416f;
+  border-radius: 20px;
+  padding: 20px;
+  margin-bottom: 18px;
+  box-shadow: 0 10px 25px #0005;
+}
+
+.balance {
+  color: #ffd66b;
+  font-size: 30px;
+  font-weight: bold;
+}
+
+.reels {
+  display: flex;
+  gap: 12px;
+  margin: 25px 0;
+}
+
+.reel {
+  flex: 1;
+  height: 115px;
+  display: grid;
+  place-items: center;
+  border-radius: 15px;
+  font-size: 48px;
+  font-weight: 900;
+  color: #251631;
+  background: linear-gradient(
+    180deg,
+    #fff4c8,
+    #e9ac48,
+    #fff0b0
+  );
+  border: 3px solid #ffdc83;
+  box-shadow: 0 0 18px #ffbd4b55;
+}
+
+button {
+  width: 100%;
+  padding: 16px;
+  border: none;
+  border-radius: 13px;
+  background: linear-gradient(90deg,#ffe27d,#ff9638);
+  color: #251631;
+  font-size: 16px;
+  font-weight: 900;
+  cursor: pointer;
+  transition: transform .2s;
+}
+
+button:active {
+  transform: scale(.96);
+}
+
+.secondary {
+  background: linear-gradient(90deg,#6650a5,#392c68);
+  color: white;
+}
+
+.result {
+  text-align: center;
+  padding: 15px;
+  color: #ffdc79;
+  font-weight: bold;
+  min-height: 45px;
+}
+
+.wheel {
+  font-size: 75px;
+  text-align: center;
+  animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+  from { filter: drop-shadow(0 0 5px gold); }
+  to { filter: drop-shadow(0 0 22px orange); }
+}
+
+.history {
+  color: #e2d8ff;
+  line-height: 2;
+  font-size: 14px;
+}
