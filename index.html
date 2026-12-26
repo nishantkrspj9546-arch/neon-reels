@@ -321,30 +321,43 @@ function drawWheel(rotation=0){
 drawWheel();
 
 function spinWheel(){
- if(busy||!scatterReady)return;
- busy=true;
- scatterReady=false;
- let prize=random(prizes);
- let target=prizes.indexOf(prize);
- let rotation=Math.PI*2*5+
-  (2*Math.PI-target*2*Math.PI/prizes.length);
- let start=performance.now();
- let duration=3500;
- function animate(now){
-  let t=Math.min((now-start)/duration,1);
-  let eased=1-Math.pow(1-t,4);
-  drawWheel(rotation*eased);
-  if(t<1)requestAnimationFrame(animate);
-  else{
-   balance+=prize;
-   win=prize;
-   $("wheelPanel").style.display="none";
-   $("message").textContent=
-    "Lucky Wheel reward: "+prize+" virtual points!";
-   busy=false;update();
+  if(busy || !scatterReady) return;
+
+  busy=true;
+  scatterReady=false;
+
+  const prizes=[25,50,75,100,150,250,500,1000];
+  const index=Math.floor(Math.random()*prizes.length);
+  const prize=prizes[index];
+
+  const turns=5;
+  const segment=(Math.PI*2)/prizes.length;
+  const target=turns*Math.PI*2+
+    (Math.PI*2-index*segment);
+
+  const start=performance.now();
+  const duration=4000;
+
+  function animate(now){
+    const progress=Math.min((now-start)/duration,1);
+    const eased=1-Math.pow(1-progress,4);
+
+    drawWheel(target*eased);
+
+    if(progress<1){
+      requestAnimationFrame(animate);
+    }else{
+      balance+=prize;
+      win=prize;
+      $("message").textContent=
+        "BONUS WIN: "+prize+" POINTS!";
+      $("wheelPanel").style.display="none";
+      busy=false;
+      update();
+    }
   }
- }
- requestAnimationFrame(animate);
+
+  requestAnimationFrame(animate);
 }
 update();
 </script>
