@@ -3,7 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Neon Reels V10</title>
+<meta name="theme-color" content="#260700">
+<title>Neon Reels V13</title>
+
 <style>
 *{box-sizing:border-box}
 body{
@@ -55,7 +57,7 @@ canvas{width:100%;height:100%}
  box-shadow:inset 0 0 15px #001b08;
  overflow:hidden;
 }
-.reel.special{font-size:16px}
+.reel.special{font-size:14px}
 .reel.spin{animation:roll .12s linear infinite}
 @keyframes roll{
  0%{transform:rotateX(0)}
@@ -74,6 +76,9 @@ button{
  color:#4a1800;margin:4px;
 }
 button:disabled{opacity:.45}
+input{
+ width:90%;padding:12px;margin:6px;
+}
 .spinbtn{
  width:110px;height:110px;border-radius:50%;
  font-size:23px;background:radial-gradient(#9dff52,#079a16);
@@ -99,46 +104,39 @@ button:disabled{opacity:.45}
 </head>
 
 <body>
+
 <header>
  <span>‹ ⟳</span>
- <span>⭐ NEON REELS V10</span>
+ <span>⭐ NEON REELS V13</span>
  <span>DEMO</span>
 </header>
+
 <div class="panel" id="authPanel">
-  <h2>⭐ NEON REELS ACCOUNT</h2>
+ <h2>⭐ NEON REELS ACCOUNT</h2>
 
-  <div id="loginForm">
-    <input id="authEmail" type="email"
-      placeholder="Email address"
-      style="width:90%;padding:12px;margin:6px">
+ <div id="loginForm">
+  <input id="authEmail" type="email" placeholder="Email address">
+  <input id="authPassword" type="password" placeholder="Password">
+  <input id="referralInput" type="text" placeholder="Referral code (optional)">
+  <button onclick="registerUser()">SIGN UP</button>
+  <button onclick="loginUser()">LOGIN</button>
+  <button onclick="resetPassword()">FORGOT PASSWORD</button>
+ </div>
 
-    <input id="authPassword" type="password"
-      placeholder="Password"
-      style="width:90%;padding:12px;margin:6px">
+ <div id="accountInfo" style="display:none">
+  <h3 id="playerEmail"></h3>
+  <p>PLAYER ID: <span id="playerId">-</span></p>
+  <p>REFERRAL CODE: <span id="myReferral">-</span></p>
+  <p>REFERRAL COUNT: <span id="referralCount">0</span></p>
+  <button onclick="copyReferral()">COPY REFERRAL</button>
+  <button onclick="logoutUser()">LOGOUT</button>
+ </div>
 
-    <input id="referralInput" type="text"
-      placeholder="Referral code (optional)"
-      style="width:90%;padding:12px;margin:6px">
-
-    <button onclick="registerUser()">SIGN UP</button>
-    <button onclick="loginUser()">LOGIN</button>
-    <button onclick="resetPassword()">FORGOT PASSWORD</button>
-  </div>
-
-  <div id="accountInfo" style="display:none">
-    <h3 id="playerEmail"></h3>
-    <p>PLAYER ID: <span id="playerId">-</span></p>
-    <p>REFERRAL CODE: <span id="myReferral">-</span></p>
-    <p>REFERRAL COUNT: <span id="referralCount">0</span></p>
-    <button onclick="copyReferral()">COPY REFERRAL</button>
-    <button onclick="logoutUser()">LOGOUT</button>
-  </div>
-
-  <p id="authMessage" class="small">
-    Login to access your player account.
-  </p>
+ <p id="authMessage" class="small">Login to access your account.</p>
 </div>
+
 <div class="machine">
+
 <h1>NEON REELS</h1>
 
 <div class="wheelbox">
@@ -147,7 +145,7 @@ button:disabled{opacity:.45}
 </div>
 
 <div class="bars">NUMBER × MULTIPLIER</div>
-<div class="bars">2x | 5x | AUTO RESPIN | SCATTER WHEEL</div>
+<div class="bars">2x | 5x | RESPIN | SCATTER</div>
 
 <div class="reels">
  <div class="reel" id="r1">1</div>
@@ -159,7 +157,7 @@ button:disabled{opacity:.45}
 <div class="win">WIN: <span id="win">0</span></div>
 
 <div class="controls">
- BET <span id="bet">10</span> POINTS
+ BET <span id="bet">10</span> VIRTUAL POINTS
 </div>
 
 <button class="spinbtn" id="spinBtn" onclick="spin()">SPIN</button>
@@ -174,7 +172,7 @@ button:disabled{opacity:.45}
 </div>
 
 <div class="win">
- BALANCE: <span id="balance">1000</span> PTS
+ BALANCE: <span id="balance">-</span> PTS
 </div>
 
 <div class="small">
@@ -188,7 +186,7 @@ button:disabled{opacity:.45}
 </div>
 
 <div class="small" id="message">
-Virtual points only · No cash value
+ Virtual points only · No cash value
 </div>
 
 <div id="wheelPanel" class="panel">
@@ -197,18 +195,21 @@ Virtual points only · No cash value
 </div>
 
 <div class="panel">
- <b>WINNING RULES</b>
- <p>Number + 2x = Number × 2</p>
- <p>Number + 5x = Number × 5</p>
- <p>RESPIN = Automatic 3 box respin</p>
- <p>SCATTER = Number + Lucky Wheel prize</p>
- <p>Final total added to virtual balance</p>
+ <b>GAME RULES</b>
+ <p>2x = Number × 2</p>
+ <p>5x = Number × 5</p>
+ <p>RESPIN = New 3 digit result</p>
+ <p>SCATTER = Number + Lucky Wheel</p>
+ <p>MISS = Zero payout</p>
+ <p>70% ZERO probability · 30% other outcomes</p>
+ <p>Every spin costs 10 virtual points.</p>
 </div>
 
 <div class="panel">
  <b>GAME HISTORY</b>
  <div id="historyList">No spins yet</div>
 </div>
+
 </div>
 
 <div id="celebration">
@@ -216,392 +217,283 @@ Virtual points only · No cash value
  <div id="celebrationPoints"></div>
  <button onclick="closeCelebration()">CONTINUE</button>
 </div>
+
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+
 <script>
- const firebaseConfig = {
-  apiKey: "AIzaSyCvT_9GkVf4rUx4qvwtI7NeuXC3s318fzw",
-  authDomain: "neon-reels-2d495.firebaseapp.com",
-  projectId: "neon-reels-2d495",
-  storageBucket: "neon-reels-2d495.firebasestorage.app",
-  messagingSenderId: "192802425010",
-  appId: "1:192802425010:web:0601a75df75d98761ee1ab"
+const firebaseConfig = {
+ apiKey: "AIzaSyCvT_9GkVf4rUx4qvwtI7NeuXC3s318fzw",
+ authDomain: "neon-reels-2d495.firebaseapp.com",
+ projectId: "neon-reels-2d495",
+ storageBucket: "neon-reels-2d495.firebasestorage.app",
+ messagingSenderId: "192802425010",
+ appId: "1:192802425010:web:0601a75df75d98761ee1ab"
 };
 
 firebase.initializeApp(firebaseConfig);
 
 const auth = firebase.auth();
-const API_URL =
-  "https://neon-reels-api.nishantkrspj9546.workers.dev";
+const API_URL = "https://neon-reels-api.nishantkrspj9546.workers.dev";
 
 let currentUser = null;
 let playerProfile = null;
+let pendingReferralCode = "";
+let busy = false;
+let autoRunning = false;
+let autoRemaining = 0;
+let soundOn = true;
+let audioContext = null;
+let win = 0;
+let history = [];
 
-async function apiRequest(path, method = "GET", body = null) {
-  const token = await currentUser.getIdToken();
+const BET = 10;
+const prizes = [25,50,75,100,150,250,500,1000];
+const $ = id => document.getElementById(id);
 
-  const res = await fetch(API_URL + path, {
-    method,
-    headers: {
-      "Authorization": "Bearer " + token,
-      "Content-Type": "application/json"
-    },
-    body: body ? JSON.stringify(body) : null
-  });
+async function apiRequest(path, method="GET", body=null) {
+ if (!currentUser) throw new Error("Please login first.");
 
-  const data = await res.json();
+ const token = await currentUser.getIdToken();
 
-  if (!res.ok) {
-    throw new Error(data.error || "Server error");
+ const res = await fetch(API_URL + path, {
+  method,
+  headers: {
+   "Authorization": "Bearer " + token,
+   "Content-Type": "application/json"
+  },
+  body: body ? JSON.stringify(body) : null
+ });
+
+ const data = await res.json();
+
+ if (!res.ok) {
+  if (data.balance !== undefined && playerProfile) {
+   playerProfile.balance = data.balance;
+   update();
   }
+  throw new Error(data.error || "Server error");
+ }
 
-  return data;
+ return data;
 }
 
 async function registerUser() {
-  const email = document.getElementById("authEmail").value.trim();
-  const password = document.getElementById("authPassword").value;
-  const referralCode =
-    document.getElementById("referralInput").value.trim();
-pendingReferralCode = referralCode;
-  try {
-    $("authMessage").textContent = "Creating account...";
+ const email = $("authEmail").value.trim();
+ const password = $("authPassword").value;
+ pendingReferralCode = $("referralInput").value.trim();
 
-    const credential = await auth.createUserWithEmailAndPassword(
-      email, password
-    );
-
-    currentUser = credential.user;
-
-
-    $("authMessage").textContent = "Account created successfully!";
-  } catch (error) {
-    $("authMessage").textContent = error.message;
-  }
-}
-
-async function loginUser() {
-  const email = $("authEmail").value.trim();
-  const password = $("authPassword").value;
-
-  try {
-    $("authMessage").textContent = "Logging in...";
-
-    await auth.signInWithEmailAndPassword(email, password);
-
-    $("authMessage").textContent = "Login successful!";
-  } catch (error) {
-    $("authMessage").textContent = error.message;
-  }
-}
-
-async function loadPlayerProfile(referralCode = "") {
-  const result = await apiRequest("/api/profile", "POST", {
-    referralCode
-  });
-
-  playerProfile = result.profile;
-  showAccount();
-  await loadReferralCount();
-}
-
-function showAccount() {
-  $("loginForm").style.display = "none";
-  $("accountInfo").style.display = "block";
-
-  $("playerEmail").textContent = currentUser.email;
-  $("playerId").textContent = playerProfile.player_id;
-  $("myReferral").textContent = playerProfile.referral_code;
-  $("authMessage").textContent = "Welcome to Neon Reels!";
-}
-
-async function loadReferralCount() {
-  const result = await apiRequest("/api/referrals");
-
-  $("referralCount").textContent =
-    result.referrals.length;
-}
-
-async function copyReferral() {
-  if (!playerProfile) return;
-
-  try {
-    await navigator.clipboard.writeText(
-      playerProfile.referral_code
-    );
-    $("authMessage").textContent = "Referral code copied!";
-  } catch (error) {
-    $("authMessage").textContent =
-      "Referral code: " + playerProfile.referral_code;
-  }
-}
-
-async function logoutUser() {
-  await auth.signOut();
-}
-
-async function resetPassword() {
-  const email = $("authEmail").value.trim();
-
-  if (!email) {
-    $("authMessage").textContent = "Enter your email first.";
-    return;
-  }
-
-  try {
-    await auth.sendPasswordResetEmail(email);
-    $("authMessage").textContent =
-      "Password reset email sent.";
-  } catch (error) {
-    $("authMessage").textContent = error.message;
-  }
-}
-
-auth.onAuthStateChanged(async user => {
-  currentUser = user;
-
-  if (!user) {
-    playerProfile = null;
-    $("loginForm").style.display = "block";
-    $("accountInfo").style.display = "none";
-    $("authMessage").textContent = "Please login or signup.";
-    return;
-  }
-
-  try {
-    await loadPlayerProfile();
-  } catch (error) {
-    $("authMessage").textContent = error.message;
-  }
-});
-const symbols=["0","1","2","3","4","5","6","7","8","9"];
-const effects=["2x","5x","RESPIN","SCATTER"];
-const prizes=[25,50,75,100,150,250,500,1000];
-
-let balance=1000;
-let bet=10;
-let win=0;
-let lastNumbers=[];
-let lastEffect="2x";
-let busy=false;
-let autoRemaining=0;
-let autoRunning=false;
-let soundOn=true;
-let audioContext=null;
-let history=[];
-
-let totalSpins=Number(localStorage.getItem("neon_total_spins"))||0;
-let totalWins=Number(localStorage.getItem("neon_total_wins"))||0;
-
-const $=id=>document.getElementById(id);
-
-function saveGame(){
- try{
-  localStorage.setItem("neon_balance",balance);
-  localStorage.setItem("neon_bet",bet);
-  localStorage.setItem("neon_win",win);
-  localStorage.setItem("neon_history",JSON.stringify(history));
-  localStorage.setItem("neon_total_spins",totalSpins);
-  localStorage.setItem("neon_total_wins",totalWins);
- }catch(e){
-  console.log("Save error:",e);
+ try {
+  $("authMessage").textContent = "Creating account...";
+  await auth.createUserWithEmailAndPassword(email,password);
+ } catch(error) {
+  $("authMessage").textContent = error.message;
  }
 }
 
-function update(){
- $("balance").textContent=balance;
- $("bet").textContent=bet;
- $("win").textContent=win;
- $("totalSpins").textContent=totalSpins;
- $("totalWins").textContent=totalWins;
+async function loginUser() {
+ const email = $("authEmail").value.trim();
+ const password = $("authPassword").value;
 
- $("winRate").textContent=
-  totalSpins?((totalWins/totalSpins)*100).toFixed(1)+"%":"0%";
-
- $("spinBtn").disabled=busy;
- $("autoBtn").disabled=busy||autoRunning;
-
- saveGame();
+ try {
+  $("authMessage").textContent = "Logging in...";
+  await auth.signInWithEmailAndPassword(email,password);
+ } catch(error) {
+  $("authMessage").textContent = error.message;
+ }
 }
 
-function random(a){
- return a[Math.floor(Math.random()*a.length)];
+async function resetPassword() {
+ const email = $("authEmail").value.trim();
+
+ if (!email) {
+  $("authMessage").textContent = "Enter your email first.";
+  return;
+ }
+
+ try {
+  await auth.sendPasswordResetEmail(email);
+  $("authMessage").textContent = "Password reset email sent.";
+ } catch(error) {
+  $("authMessage").textContent = error.message;
+ }
 }
 
-function changeBet(n){
- if(busy||autoRunning)return;
- bet=Math.max(1,Math.min(50,bet+n));
+async function loadPlayerProfile(referralCode="") {
+ const result = await apiRequest("/api/profile","POST",{
+  referralCode
+ });
+
+ playerProfile = result.profile;
+ showAccount();
+ update();
+ await loadReferralCount();
+}
+
+function showAccount() {
+ $("loginForm").style.display = "none";
+ $("accountInfo").style.display = "block";
+ $("playerEmail").textContent = currentUser.email || "";
+ $("playerId").textContent = playerProfile.player_id;
+ $("myReferral").textContent = playerProfile.referral_code;
+ $("authMessage").textContent = "Welcome to Neon Reels!";
+}
+
+async function loadReferralCount() {
+ try {
+  const result = await apiRequest("/api/referrals");
+  $("referralCount").textContent = result.referrals.length;
+ } catch(error) {
+  console.log(error);
+ }
+}
+
+async function copyReferral() {
+ if (!playerProfile) return;
+
+ try {
+  await navigator.clipboard.writeText(playerProfile.referral_code);
+  $("authMessage").textContent = "Referral code copied!";
+ } catch(error) {
+  $("authMessage").textContent = "Referral code: " + playerProfile.referral_code;
+ }
+}
+
+async function logoutUser() {
+ stopAuto();
+ await auth.signOut();
+}
+
+auth.onAuthStateChanged(async user => {
+ currentUser = user;
+
+ if (!user) {
+  playerProfile = null;
+  $("loginForm").style.display = "block";
+  $("accountInfo").style.display = "none";
+  $("balance").textContent = "-";
+  $("totalSpins").textContent = "0";
+  $("totalWins").textContent = "0";
+  $("winRate").textContent = "0%";
+  $("authMessage").textContent = "Please login or signup.";
+  update();
+  return;
+ }
+
+ try {
+  await loadPlayerProfile(pendingReferralCode);
+  pendingReferralCode = "";
+ } catch(error) {
+  $("authMessage").textContent = error.message;
+ }
+});
+
+function updateProfile(profile) {
+ if (!profile) return;
+
+ playerProfile.balance = Number(profile.balance);
+ playerProfile.total_spins = Number(profile.total_spins);
+ playerProfile.total_wins = Number(profile.total_wins);
+
  update();
 }
 
-function addHistory(text){
- history.unshift(text);
- history=history.slice(0,20);
+function update() {
+ $("balance").textContent =
+  playerProfile ? playerProfile.balance : "-";
 
- $("historyList").innerHTML="";
- history.forEach(item=>{
-  const div=document.createElement("div");
-  div.textContent=item;
+ $("bet").textContent = BET;
+ $("win").textContent = win;
+
+ const spins = playerProfile ? playerProfile.total_spins : 0;
+ const wins = playerProfile ? playerProfile.total_wins : 0;
+
+ $("totalSpins").textContent = spins;
+ $("totalWins").textContent = wins;
+ $("winRate").textContent =
+  spins ? ((wins/spins)*100).toFixed(1)+"%" : "0%";
+
+ $("spinBtn").disabled = busy || !currentUser;
+ $("autoBtn").disabled = busy || autoRunning || !currentUser;
+ $("stopBtn").disabled = !autoRunning;
+}
+
+function addHistory(text) {
+ history.unshift(text);
+ history = history.slice(0,20);
+
+ $("historyList").innerHTML = "";
+
+ history.forEach(item => {
+  const div = document.createElement("div");
+  div.textContent = item;
   $("historyList").appendChild(div);
  });
 }
 
-function playSound(freq=700){
- if(!soundOn)return;
- try{
-  audioContext=audioContext||new AudioContext();
-  const osc=audioContext.createOscillator();
-  const gain=audioContext.createGain();
-  osc.frequency.value=freq;
-  gain.gain.value=.06;
+function playSound(freq=700) {
+ if (!soundOn) return;
+
+ try {
+  audioContext = audioContext || new AudioContext();
+  const osc = audioContext.createOscillator();
+  const gain = audioContext.createGain();
+
+  osc.frequency.value = freq;
+  gain.gain.value = .06;
+
   osc.connect(gain);
   gain.connect(audioContext.destination);
+
   osc.start();
-  osc.stop(audioContext.currentTime+.2);
- }catch(e){}
+  osc.stop(audioContext.currentTime + .2);
+ } catch(e) {}
 }
 
-function toggleSound(){
- soundOn=!soundOn;
- $("soundBtn").textContent=soundOn?"SOUND ON":"SOUND OFF";
+function toggleSound() {
+ soundOn = !soundOn;
+ $("soundBtn").textContent = soundOn ? "SOUND ON" : "SOUND OFF";
 }
 
-function startReelAnimation(ids){
- ids.forEach(id=>$(id).classList.add("spin"));
+function startReelAnimation(ids) {
+ ids.forEach(id => $(id).classList.add("spin"));
 }
 
-function stopReelAnimation(ids){
- ids.forEach(id=>$(id).classList.remove("spin"));
+function stopReelAnimation(ids) {
+ ids.forEach(id => $(id).classList.remove("spin"));
 }
 
-function generateNumbers(){
- lastNumbers=[
-  random(symbols),
-  random(symbols),
-  random(symbols)
- ];
-
- lastNumbers.forEach((v,i)=>{
-  $("r"+(i+1)).textContent=v;
+function showNumbers(numbers) {
+ numbers.forEach((value,index) => {
+  $("r"+(index+1)).textContent = value;
  });
 }
 
-function getNumber(){
- return Number(lastNumbers.join(""));
+function showCelebration(amount) {
+ if (amount <= 0) return;
+
+ $("celebrationPoints").textContent = "+" + amount + " VIRTUAL POINTS";
+ $("celebration").style.display = "flex";
+
+ if (autoRunning) {
+  setTimeout(closeCelebration,1200);
+ }
 }
 
-function spin(){
- if(busy)return;
-
- if(balance<bet){
-  $("message").textContent="Not enough virtual points!";
-  stopAuto();
-  return;
- }
-
- balance-=bet;
- win=0;
- busy=true;
- totalSpins++;
-
- $("wheelPanel").style.display="none";
- $("message").textContent="SPINNING...";
- update();
- playSound(450);
-
- const ids=["r1","r2","r3","r4"];
- startReelAnimation(ids);
-
- setTimeout(()=>{
-  generateNumbers();
-
-  lastEffect=random(effects);
-  $("r4").textContent=lastEffect;
-
-  stopReelAnimation(ids);
-  finishFirstSpin();
- },1300);
+function closeCelebration() {
+ $("celebration").style.display = "none";
 }
 
-function finishFirstSpin(){
+const canvas = $("wheel");
+const ctx = canvas.getContext("2d");
 
- if(lastEffect==="RESPIN"){
-  $("message").textContent="RESPIN ACTIVATED!";
-  busy=true;
-  update();
-
-  const ids=["r1","r2","r3"];
-  startReelAnimation(ids);
-
-  setTimeout(()=>{
-   generateNumbers();
-   stopReelAnimation(ids);
-
-   $("r4").textContent="RESPIN";
-
-   const number=getNumber();
-
-   $("message").textContent=
-    "RESPIN RESULT: "+number;
-
-   finishWin(number,"RESPIN");
-  },1300);
-
-  return;
- }
-
- if(lastEffect==="SCATTER"){
-  $("message").textContent="SCATTER! LUCKY WHEEL ACTIVATED!";
-  spinWheelAutomatically();
-  return;
- }
-
- const multiplier=lastEffect==="5x"?5:2;
- const number=getNumber();
- const amount=number*multiplier;
-
- $("message").textContent=
-  number+" × "+multiplier+" = "+amount;
-
- finishWin(amount,lastEffect);
-}
-
-function finishWin(amount,resultType){
- win=amount;
- balance+=amount;
-
- if(amount>0){
-  totalWins++;
-  showCelebration(amount);
-  playSound(900);
-
-  ["r1","r2","r3"].forEach(id=>{
-   $(id).classList.add("win-effect");
-   setTimeout(()=>{
-    $(id).classList.remove("win-effect");
-   },1500);
-  });
- }
-
- addHistory(
-  lastNumbers.join("")+" | "+resultType+" | "+amount+" pts"
- );
-
- busy=false;
- update();
- continueAuto();
-}
-
-const canvas=$("wheel");
-const ctx=canvas.getContext("2d");
-
-function drawWheel(rotation=0){
+function drawWheel(rotation=0) {
  const cx=250,cy=250,r=235;
  const segment=2*Math.PI/prizes.length;
 
  ctx.clearRect(0,0,500,500);
 
- prizes.forEach((p,i)=>{
+ prizes.forEach((p,i) => {
   const a=rotation+i*segment;
 
   ctx.beginPath();
@@ -609,11 +501,9 @@ function drawWheel(rotation=0){
   ctx.arc(cx,cy,r,a,a+segment);
   ctx.closePath();
 
-  ctx.fillStyle=[
-   "#f8d64a","#0c9a27","#d32b17","#ffe875"
-  ][i%4];
-
+  ctx.fillStyle=["#f8d64a","#0c9a27","#d32b17","#ffe875"][i%4];
   ctx.fill();
+
   ctx.strokeStyle="#ffce38";
   ctx.lineWidth=7;
   ctx.stroke();
@@ -644,173 +534,192 @@ function drawWheel(rotation=0){
 
 drawWheel();
 
-function spinWheelAutomatically(){
+function animateWheel(prize) {
+ return new Promise(resolve => {
+  const index = prizes.indexOf(Number(prize));
 
- busy=true;
- $("wheelPanel").style.display="block";
- $("wheelMessage").textContent="Wheel spinning...";
+  if (index < 0) {
+   resolve();
+   return;
+  }
+
+  const segment = 2*Math.PI/prizes.length;
+  const target = 5*2*Math.PI-Math.PI/2-(index+.5)*segment;
+  const start = performance.now();
+  const duration = 4000;
+
+  function animate(now) {
+   const p = Math.min((now-start)/duration,1);
+   const eased = 1-Math.pow(1-p,4);
+
+   drawWheel(target*eased);
+
+   if (p < 1) {
+    requestAnimationFrame(animate);
+   } else {
+    resolve();
+   }
+  }
+
+  requestAnimationFrame(animate);
+ });
+}
+
+async function spin() {
+ if (busy) return;
+
+ if (!currentUser || !playerProfile) {
+  $("message").textContent = "Please login first.";
+  return;
+ }
+
+ if (playerProfile.balance < BET) {
+  $("message").textContent = "Not enough virtual points!";
+  stopAuto();
+  return;
+ }
+
+ busy = true;
+ win = 0;
+ $("wheelPanel").style.display = "none";
+ $("message").textContent = "Connecting to game server...";
  update();
 
- const index=Math.floor(Math.random()*prizes.length);
- const prize=prizes[index];
+ const ids = ["r1","r2","r3","r4"];
 
- const segment=2*Math.PI/prizes.length;
+ try {
+  // Server generates the result and updates the balance.
+  const data = await apiRequest("/api/spin","POST",{
+   requestId: crypto.randomUUID()
+  });
 
- // Wheel pointer ke neeche selected prize rokna
- const target=
-  5*2*Math.PI-Math.PI/2-(index+.5)*segment;
+  const result = data.result;
+  updateProfile(data.profile);
 
- const start=performance.now();
- const duration=4000;
+  startReelAnimation(ids);
+  playSound(450);
 
- function animate(now){
-  const p=Math.min((now-start)/duration,1);
-  const eased=1-Math.pow(1-p,4);
+  $("message").textContent = "SPINNING...";
 
-  drawWheel(target*eased);
+  await new Promise(resolve => setTimeout(resolve,1300));
 
-  if(p<1){
-   requestAnimationFrame(animate);
-  }else{
+  stopReelAnimation(ids);
+  showNumbers(result.numbers);
 
-   // Scatter par number + wheel prize
-   const number=getNumber();
-   const finalTotal=number+prize;
+  $("r4").textContent = result.effect;
+  $("wheelPanel").style.display = "none";
 
-   $("wheelMessage").textContent=
-    "NUMBER "+number+" + WHEEL "+prize+" = "+finalTotal;
+  if (result.effect === "RESPIN") {
+   $("message").textContent = "RESPIN ACTIVATED!";
+   startReelAnimation(["r1","r2","r3"]);
 
-   $("message").textContent=
-    number+" + "+prize+" = "+finalTotal+" POINTS!";
+   await new Promise(resolve => setTimeout(resolve,1300));
 
-   $("wheelPanel").style.display="none";
-
-   // Combined amount ko ek hi baar balance mein add karna
-   finishWin(finalTotal,"SCATTER");
-
-   addHistory(
-    "SCATTER: "+number+" + "+prize+" = "+finalTotal+" pts"
-   );
+   stopReelAnimation(["r1","r2","r3"]);
+   showNumbers(result.numbers);
   }
+
+  if (result.effect === "SCATTER") {
+   $("wheelPanel").style.display = "block";
+   $("wheelMessage").textContent = "Wheel spinning...";
+
+   await animateWheel(result.wheelPrize);
+
+   $("wheelMessage").textContent =
+    "NUMBER " + result.numbers.join("") +
+    " + WHEEL " + result.wheelPrize +
+    " = " + result.payout;
+  }
+
+  win = Number(result.payout);
+  $("win").textContent = win;
+
+  if (result.effect === "MISS") {
+   $("message").textContent = "MISS! ZERO POINTS.";
+  } else if (result.effect === "SCATTER") {
+   $("message").textContent =
+    "SCATTER RESULT: " + result.payout + " POINTS!";
+  } else {
+   $("message").textContent =
+    result.effect + " RESULT: " + result.payout + " POINTS!";
+  }
+
+  if (win > 0) {
+   showCelebration(win);
+   playSound(900);
+
+   ["r1","r2","r3"].forEach(id => {
+    $(id).classList.add("win-effect");
+    setTimeout(() => $(id).classList.remove("win-effect"),1500);
+   });
+  } else {
+   playSound(180);
+  }
+
+  addHistory(
+   result.numbers.join("") + " | " +
+   result.effect + " | " + win + " pts"
+  );
+
+ } catch(error) {
+  $("message").textContent = error.message;
+ } finally {
+  busy = false;
+  update();
+  continueAuto();
  }
-
- requestAnimationFrame(animate);
 }
 
-function showCelebration(amount){
- if(amount<=0)return;
+function startAuto() {
+ if (busy || autoRunning || !currentUser) return;
 
- $("celebrationPoints").textContent=
-  "+"+amount+" VIRTUAL POINTS";
-
- $("celebration").style.display="flex";
-
- if(autoRunning){
-  setTimeout(closeCelebration,1200);
- }
-}
-
-function closeCelebration(){
- $("celebration").style.display="none";
-}
-
-function startAuto(){
- if(busy||autoRunning)return;
-
- autoRemaining=10;
- autoRunning=true;
- $("message").textContent="AUTO SPIN STARTED";
+ autoRemaining = 10;
+ autoRunning = true;
+ $("message").textContent = "AUTO SPIN STARTED";
+ update();
  runAuto();
 }
 
-function runAuto(){
- if(!autoRunning)return;
+function runAuto() {
+ if (!autoRunning) return;
 
- if(balance<bet){
+ if (!playerProfile || playerProfile.balance < BET) {
   stopAuto();
-  $("message").textContent="Auto stopped: balance low";
+  $("message").textContent = "Auto stopped: balance low";
   return;
  }
 
  spin();
 }
 
-function continueAuto(){
- if(!autoRunning)return;
+function continueAuto() {
+ if (!autoRunning) return;
 
  autoRemaining--;
 
- if(autoRemaining>0){
-  setTimeout(()=>{
-   if(autoRunning)runAuto();
+ if (autoRemaining > 0) {
+  setTimeout(() => {
+   if (autoRunning) runAuto();
   },1800);
- }else{
+ } else {
   stopAuto();
+  $("message").textContent = "AUTO 10 COMPLETED";
  }
 }
 
-function stopAuto(){
- autoRunning=false;
- autoRemaining=0;
+function stopAuto() {
+ autoRunning = false;
+ autoRemaining = 0;
 
- if(!busy){
-  $("message").textContent="AUTO SPIN STOPPED";
+ if (!busy) {
+  $("message").textContent = "AUTO SPIN STOPPED";
  }
 
  update();
 }
 
-try{
- const savedBalance=localStorage.getItem("neon_balance");
- const savedBet=localStorage.getItem("neon_bet");
- const savedWin=localStorage.getItem("neon_win");
- const savedHistory=localStorage.getItem("neon_history");
-
- if(savedBalance!==null)
-  balance=Math.max(0,Number(savedBalance)||0);
-
- if(savedBet!==null)
-  bet=Math.max(1,Math.min(50,Number(savedBet)||5));
-
- if(savedWin!==null)
-  win=Math.max(0,Number(savedWin)||0);
-
- if(savedHistory){
-  const parsed=JSON.parse(savedHistory);
-  if(Array.isArray(parsed)){
-   history=parsed.slice(0,20);
-
-   $("historyList").innerHTML="";
-   history.forEach(item=>{
-    const div=document.createElement("div");
-    div.textContent=item;
-    $("historyList").appendChild(div);
-   });
-  }
- }
-}catch(e){
- console.log("Load error:",e);
-}
-auth.onAuthStateChanged(async user => {
-  currentUser = user;
-
-  if (!user) {
-    playerProfile = null;
-    $("loginForm").style.display = "block";
-    $("accountInfo").style.display = "none";
-    $("authMessage").textContent = "Please login or signup.";
-    return;
-  }
-
-  try {
-    await loadPlayerProfile(pendingReferralCode);
-    pendingReferralCode = "";
-  } catch (error) {
-    $("authMessage").textContent = error.message;
-  }
-});
 update();
-
 </script>
+
 </body>
 </html>
