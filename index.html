@@ -200,14 +200,29 @@ let history=[];
 
 const $=id=>document.getElementById(id);
 
+function saveGame(){
+  try{
+    localStorage.setItem("neon_balance", balance);
+    localStorage.setItem("neon_bet", bet);
+    localStorage.setItem("neon_win", win);
+    localStorage.setItem("neon_freeSpins", freeSpins);
+    localStorage.setItem("neon_history", JSON.stringify(history));
+  }catch(e){
+    console.log("Save error:", e);
+  }
+}
+
 function update(){
- $("balance").textContent=balance;
- $("bet").textContent=bet;
- $("win").textContent=win;
- $("freeSpins").textContent=freeSpins;
- $("respinBtn").disabled=!bonusReady||busy;
- $("spinBtn").disabled=busy;
- $("autoBtn").disabled=busy;
+  $("balance").textContent = balance;
+  $("bet").textContent = bet;
+  $("win").textContent = win;
+  $("freeSpins").textContent = freeSpins;
+
+  $("respinBtn").disabled = !bonusReady || busy;
+  $("spinBtn").disabled = busy;
+  $("autoBtn").disabled = busy;
+
+  saveGame();
 }
 
 function random(a){
