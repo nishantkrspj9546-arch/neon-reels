@@ -13,6 +13,10 @@
  box-sizing:border-box;
 }
 
+[hidden]{
+ display:none !important;
+}
+
 body{
  background:
  radial-gradient(ellipse at 50% -10%,#254c38 0%,transparent 48%),
@@ -23,7 +27,6 @@ body{
  padding-bottom:75px;
 }
 
-/* HEADER */
 header{
  height:70px;
  padding:0 17px;
@@ -53,17 +56,57 @@ header{
  padding:12px;
  color:#4bffad;
  font-weight:bold;
- box-shadow:inset 0 2px 5px #ffffff18,0 4px 10px #0008;
 }
 
-/* MAIN */
 main{
  max-width:900px;
  margin:auto;
  padding:16px;
 }
 
-/* HERO BANNER */
+.auth-box{
+ max-width:500px;
+ margin:25px auto;
+ padding:24px;
+ background:linear-gradient(145deg,#263b30,#111a15);
+ border:1px solid #39efa2;
+ border-radius:16px;
+ text-align:center;
+ box-shadow:0 8px 25px #0009;
+}
+
+.auth-box h2{
+ color:#39efa2;
+ margin-bottom:18px;
+}
+
+.auth-box input{
+ width:100%;
+ padding:14px;
+ margin:7px 0;
+ border-radius:9px;
+ border:1px solid #526b59;
+ font-size:15px;
+}
+
+.auth-box button{
+ padding:12px 18px;
+ margin:7px 3px;
+ border:0;
+ border-radius:9px;
+ background:linear-gradient(180deg,#68ffc2,#0bc47c);
+ color:#062719;
+ font-weight:bold;
+ cursor:pointer;
+}
+
+#loginMessage{
+ font-size:13px;
+ margin-top:12px;
+ color:#62ffb5;
+ overflow-wrap:anywhere;
+}
+
 .banner{
  min-height:205px;
  border-radius:20px;
@@ -77,8 +120,7 @@ main{
  radial-gradient(circle at 85% 30%,#e9b34a55,transparent 35%),
  linear-gradient(120deg,#075a39,#153c2a 55%,#70400e);
  border:1px solid #668f64;
- box-shadow:
- 0 14px 28px #000a,
+ box-shadow:0 14px 28px #000a,
  inset 0 2px 8px #ffffff28,
  inset 0 -15px 25px #0005;
  transform:perspective(1000px) rotateX(1deg);
@@ -143,7 +185,6 @@ main{
  50%{transform:translateY(-12px) rotate(5deg)}
 }
 
-/* SEARCH */
 .search{
  width:100%;
  margin:20px 0;
@@ -153,7 +194,6 @@ main{
  border-radius:13px;
  color:white;
  font-size:16px;
- box-shadow:inset 0 4px 9px #0008,0 4px 10px #0005;
  outline:none;
 }
 
@@ -162,7 +202,6 @@ main{
  box-shadow:0 0 14px #27e99a44;
 }
 
-/* CATEGORY */
 .tabs{
  display:flex;
  gap:11px;
@@ -184,22 +223,18 @@ main{
  color:#dce9df;
  font-weight:bold;
  box-shadow:0 5px 0 #101a13,0 7px 12px #0008;
- transition:.2s;
 }
 
 .tab:active{
  transform:translateY(4px);
- box-shadow:0 1px 0 #101a13;
 }
 
 .tab.active{
  color:#082317;
  background:linear-gradient(145deg,#63ffc0,#0cbd79);
  border-color:#8affc8;
- box-shadow:0 5px 0 #08764b,0 0 17px #24e99b55;
 }
 
-/* SECTION TITLE */
 .section-title{
  display:flex;
  align-items:center;
@@ -209,7 +244,6 @@ main{
 
 .section-title h2{
  font-size:19px;
- text-shadow:0 2px 6px #000;
 }
 
 .section-title span{
@@ -221,7 +255,6 @@ main{
  color:#bce9ce;
 }
 
-/* GAME GRID */
 .games{
  display:grid;
  grid-template-columns:repeat(2,minmax(0,1fr));
@@ -234,17 +267,15 @@ main{
  border-radius:16px;
  background:linear-gradient(145deg,#35483a,#142018);
  border:1px solid #536e59;
- box-shadow:
- 0 11px 20px #000a,
+ box-shadow:0 11px 20px #000a,
  inset 0 1px 3px #ffffff25;
- transition:transform .25s,box-shadow .25s;
+ transition:transform .25s;
 }
 
 .game:active{
  transform:scale(.96);
 }
 
-/* GAME ART */
 .art{
  height:155px;
  position:relative;
@@ -298,7 +329,6 @@ main{
  background:radial-gradient(circle at 50% 35%,#fff0a0,#aa7410 48%,#382006);
 }
 
-/* GAME INFO */
 .game-info{
  padding:13px;
 }
@@ -306,7 +336,6 @@ main{
 .game-info h3{
  font-size:16px;
  margin-bottom:7px;
- text-shadow:0 2px 5px #000;
 }
 
 .game-info p{
@@ -314,7 +343,6 @@ main{
  color:#b3c5b8;
 }
 
-/* PLAY BUTTON */
 .play{
  display:block;
  text-align:center;
@@ -327,21 +355,13 @@ main{
  font-size:13px;
  background:linear-gradient(180deg,#68ffc2,#0bc47c);
  box-shadow:0 5px 0 #08794d,0 8px 12px #0008;
- transition:.2s;
-}
-
-.play:active{
- transform:translateY(4px);
- box-shadow:0 1px 0 #08794d;
 }
 
 .coming{
  background:linear-gradient(180deg,#59665e,#303b34);
  color:#dce8df;
- box-shadow:0 4px 0 #1a241e;
 }
 
-/* BOTTOM NAV */
 footer{
  position:fixed;
  bottom:0;
@@ -372,7 +392,10 @@ footer b{
  color:#39efa2;
 }
 
-/* DESKTOP */
+.game[hidden]{
+ display:none;
+}
+
 @media(min-width:650px){
  .games{
   grid-template-columns:repeat(3,minmax(0,1fr));
@@ -387,10 +410,6 @@ footer b{
   height:190px;
  }
 }
-
-.game[hidden]{
- display:none;
-}
 </style>
 </head>
 
@@ -398,14 +417,51 @@ footer b{
 
 <header>
  <div class="logo">⚡ NEON REELS</div>
- <div class="balance">
+ <div class="balance" id="headerBalance" hidden>
   🪙 <span id="coins">1000</span> PTS
  </div>
 </header>
 
-<main>
+<!-- LOGIN / SIGNUP -->
+<section class="auth-box" id="authBox">
+ <h2>⚡ NEON REELS ACCOUNT</h2>
 
-<!-- PROMOTION BANNER -->
+ <div id="loginForm">
+  <input id="authEmail" type="email"
+   placeholder="Enter Email">
+
+  <input id="authPassword" type="password"
+   placeholder="Enter Password">
+
+  <input id="referralInput" type="text"
+   placeholder="Referral Code (Optional)">
+
+  <button onclick="registerUser()">SIGN UP</button>
+  <button onclick="loginUser()">LOGIN</button>
+  <button onclick="resetPassword()">FORGOT PASSWORD</button>
+ </div>
+
+ <div id="accountBox" hidden>
+  <p id="accountEmail"></p>
+  <p style="margin-top:10px">
+   Player ID: <span id="playerId">-</span>
+  </p>
+  <p style="margin-top:10px">
+   Referral Code: <span id="myReferral">-</span>
+  </p>
+  <p style="margin-top:10px">
+   Referrals: <span id="referralCount">0</span>
+  </p>
+  <button onclick="copyReferral()">COPY REFERRAL</button>
+  <button onclick="logoutUser()">LOGOUT</button>
+ </div>
+
+ <p id="loginMessage">Please login or signup.</p>
+</section>
+
+<!-- LOBBY: LOGIN KE BAAD HI DIKHEGI -->
+<main id="lobby" hidden>
+
 <section class="banner">
  <div class="banner-content">
   <span class="tag">WELCOME EVENT</span>
@@ -416,7 +472,6 @@ footer b{
  <div class="banner-icon">🎁</div>
 </section>
 
-<!-- SEARCH -->
 <input
  class="search"
  id="search"
@@ -424,7 +479,6 @@ footer b{
  oninput="filterGames()"
 >
 
-<!-- CATEGORIES -->
 <div class="tabs">
  <button class="tab active" onclick="setCategory('all',this)">🏠 Lobby</button>
  <button class="tab" onclick="setCategory('popular',this)">🔥 Popular</button>
@@ -432,7 +486,6 @@ footer b{
  <button class="tab" onclick="setCategory('originals',this)">⚡ Originals</button>
 </div>
 
-<!-- FEATURED -->
 <div class="section-title">
  <h2>🔥 Featured Games</h2>
  <span>4 GAMES</span>
@@ -440,7 +493,6 @@ footer b{
 
 <div class="games" id="games">
 
-<!-- MAIN GAME -->
 <div class="game"
  data-category="popular slots originals"
  data-name="neon reels">
@@ -455,7 +507,6 @@ footer b{
  </div>
 </div>
 
-<!-- GAME 2 -->
 <div class="game"
  data-category="popular originals"
  data-name="lucky spin">
@@ -470,7 +521,6 @@ footer b{
  </div>
 </div>
 
-<!-- GAME 3 -->
 <div class="game"
  data-category="slots"
  data-name="neon gems">
@@ -485,7 +535,6 @@ footer b{
  </div>
 </div>
 
-<!-- GAME 4 -->
 <div class="game"
  data-category="originals popular"
  data-name="gold rush">
@@ -514,11 +563,137 @@ footer b{
  <span><b>⌕</b>Explore</span>
  <span><b>🎮</b>Games</span>
  <a href="profile.html" style="color:inherit;text-decoration:none">
-<span><b>●</b>Profile</span>
-</a>
+  <span><b>●</b>Profile</span>
+ </a>
 </footer>
 
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+
 <script>
+/* FIREBASE CONFIG */
+const firebaseConfig = {
+ apiKey: "APNI_FIREBASE_WEB_API_KEY",
+ authDomain: "neon-reels-2d495.firebaseapp.com",
+ projectId: "neon-reels-2d495",
+ storageBucket: "neon-reels-2d495.firebasestorage.app",
+ messagingSenderId: "192802425010",
+ appId: "1:192802425010:web:0601a75df75d98761ee1ab"
+};
+
+firebase.initializeApp(firebaseConfig);
+const auth = firebase.auth();
+
+const API_URL =
+ "https://neon-reels-api.nishantkrspj9546.workers.dev";
+
+let currentUser = null;
+let pendingReferral = "";
+
+function message(txt){
+ document.getElementById("loginMessage").textContent=txt;
+}
+
+/* CLOUDflare API */
+async function apiRequest(path,method="GET",body=null){
+ if(!currentUser) throw new Error("Please login first.");
+
+ const token=await currentUser.getIdToken();
+
+ const res=await fetch(API_URL+path,{
+  method,
+  headers:{
+   "Authorization":"Bearer "+token,
+   "Content-Type":"application/json"
+  },
+  body:body ? JSON.stringify(body) : null
+ });
+
+ const data=await res.json();
+
+ if(!res.ok){
+  throw new Error(data.error || "Server error");
+ }
+
+ return data;
+}
+
+/* SIGNUP */
+async function registerUser(){
+ const email=document.getElementById("authEmail").value.trim();
+ const password=document.getElementById("authPassword").value;
+ pendingReferral=document.getElementById("referralInput").value.trim();
+
+ if(!email || !password){
+  message("Enter email and password.");
+  return;
+ }
+
+ try{
+  message("Creating account...");
+  await auth.createUserWithEmailAndPassword(email,password);
+ }catch(e){
+  message(e.message);
+ }
+}
+
+/* LOGIN */
+async function loginUser(){
+ const email=document.getElementById("authEmail").value.trim();
+ const password=document.getElementById("authPassword").value;
+
+ if(!email || !password){
+  message("Enter email and password.");
+  return;
+ }
+
+ try{
+  message("Logging in...");
+  await auth.signInWithEmailAndPassword(email,password);
+ }catch(e){
+  message(e.message);
+ }
+}
+
+/* PASSWORD RESET */
+async function resetPassword(){
+ const email=document.getElementById("authEmail").value.trim();
+
+ if(!email){
+  message("Enter email first.");
+  return;
+ }
+
+ try{
+  await auth.sendPasswordResetEmail(email);
+  message("Password reset email sent.");
+ }catch(e){
+  message(e.message);
+ }
+}
+
+/* COPY REFERRAL */
+async function copyReferral(){
+ const code=document.getElementById("myReferral").textContent;
+
+ try{
+  await navigator.clipboard.writeText(code);
+  message("Referral code copied!");
+ }catch(e){
+  message("Your referral code: "+code);
+ }
+}
+
+/* LOGOUT */
+async function logoutUser(){
+ try{
+  await auth.signOut();
+ }catch(e){
+  message(e.message);
+ }
+}
+
+/* FILTER GAMES */
 let category="all";
 
 function setCategory(value,button){
@@ -533,9 +708,7 @@ function setCategory(value,button){
 }
 
 function filterGames(){
- const q=document
-  .getElementById("search")
-  .value.toLowerCase();
+ const q=document.getElementById("search").value.toLowerCase();
 
  document.querySelectorAll(".game").forEach(game=>{
   const name=game.dataset.name;
@@ -547,11 +720,10 @@ function filterGames(){
   const searchMatch=name.includes(q);
 
   game.hidden=!(categoryMatch && searchMatch);
- }
- );
+ });
 }
 
-/* VIRTUAL BALANCE DISPLAY */
+/* LOCAL DISPLAY ONLY */
 function updateCoins(){
  try{
   const saved=localStorage.getItem("neon_balance");
@@ -563,7 +735,65 @@ function updateCoins(){
  }catch(e){}
 }
 
-updateCoins();
+/* LOGIN SESSION */
+auth.onAuthStateChanged(async user=>{
+ currentUser=user;
+
+ const authBox=document.getElementById("authBox");
+ const lobby=document.getElementById("lobby");
+ const headerBalance=document.getElementById("headerBalance");
+
+ if(!user){
+  authBox.hidden=false;
+  lobby.hidden=true;
+  headerBalance.hidden=true;
+
+  document.getElementById("loginForm").hidden=false;
+  document.getElementById("accountBox").hidden=true;
+
+  message("Please login or signup.");
+  return;
+ }
+
+ try{
+  message("Loading your account...");
+
+  const result=await apiRequest("/api/profile","POST",{
+   referralCode:pendingReferral
+  });
+
+  pendingReferral="";
+
+  const p=result.profile;
+
+  document.getElementById("loginForm").hidden=true;
+  document.getElementById("accountBox").hidden=false;
+
+  document.getElementById("accountEmail").textContent=user.email;
+  document.getElementById("playerId").textContent=p.player_id;
+  document.getElementById("myReferral").textContent=p.referral_code;
+
+  const referralData=await apiRequest("/api/referrals");
+
+  document.getElementById("referralCount").textContent=
+   referralData.referrals.length;
+
+  authBox.hidden=false;
+  lobby.hidden=false;
+  headerBalance.hidden=false;
+
+  updateCoins();
+  message("Welcome to Neon Reels!");
+
+ }catch(e){
+  lobby.hidden=true;
+  headerBalance.hidden=true;
+  authBox.hidden=false;
+  document.getElementById("loginForm").hidden=false;
+  document.getElementById("accountBox").hidden=true;
+  message(e.message);
+ }
+});
 </script>
 
 </body>
