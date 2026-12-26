@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101814">
+<title>Neon Reels | Game Details</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+ background:radial-gradient(circle at top,#244c36,#101814 55%,#080d0a);
+ color:white;font-family:Arial,sans-serif;
+ min-height:100vh;padding-bottom:30px
+}
+header{
+ height:65px;padding:0 18px;
+ display:flex;align-items:center;justify-content:space-between;
+ background:linear-gradient(145deg,#263b30,#111a15);
+ border-bottom:1px solid #506b56;
+ box-shadow:0 5px 20px #0009
+}
+.logo{font-size:22px;font-weight:900;color:#35f5a4;
+ text-shadow:0 0 12px #16ed9b}
+.back{
+ color:white;text-decoration:none;
+ background:#304337;padding:10px 14px;
+ border-radius:9px;border:1px solid #526b56
+}
+main{max-width:750px;margin:auto;padding:18px}
+.poster{
+ min-height:300px;border-radius:22px;
+ background:radial-gradient(circle at 50% 35%,#a4ffb0,#167c42 40%,#092619 85%);
+ border:1px solid #78b78b;
+ display:flex;align-items:center;justify-content:center;
+ flex-direction:column;
+ box-shadow:0 15px 30px #000b,inset 0 0 35px #ffffff30;
+ overflow:hidden
+}
+.poster-icon{
+ font-size:110px;
+ filter:drop-shadow(0 15px 12px #000b);
+ animation:float 3s ease-in-out infinite
+}
+@keyframes float{
+ 0%,100%{transform:translateY(0) rotate(-5deg)}
+ 50%{transform:translateY(-12px) rotate(5deg)}
+}
+.poster h1{
+ font-size:30px;margin-top:10px;
+ text-shadow:0 4px 10px #000b
+}
+.tag{
+ margin-top:10px;padding:7px 12px;
+ border-radius:20px;background:#062e1d;
+ color:#66ffb5;font-size:12px;font-weight:bold
+}
+.info{
+ margin-top:22px;padding:20px;
+ border:1px solid #4c6952;border-radius:17px;
+ background:linear-gradient(145deg,#293c2d,#131e16);
+ box-shadow:0 10px 20px #0008
+}
+.info h2{font-size:21px;margin-bottom:12px}
+.info p{color:#c1d0c4;line-height:1.7;font-size:14px}
+.stats{
+ display:grid;grid-template-columns:repeat(2,1fr);
+ gap:12px;margin-top:18px
+}
+.stat{
+ padding:15px;text-align:center;
+ border-radius:12px;background:#1a2c20;
+ border:1px solid #405a46
+}
+.stat b{display:block;color:#52f5a8;font-size:18px}
+.stat small{color:#b4c4b8}
+.play{
+ display:block;text-align:center;text-decoration:none;
+ padding:17px;margin-top:20px;border-radius:12px;
+ color:#062719;font-weight:900;font-size:17px;
+ background:linear-gradient(180deg,#75ffc6,#0bc47c);
+ box-shadow:0 6px 0 #08794d,0 10px 18px #0008
+}
+.play:active{transform:translateY(4px);
+ box-shadow:0 2px 0 #08794d}
+.note{
+ color:#aabbb0;text-align:center;
+ font-size:12px;margin-top:16px;line-height:1.6
+}
+</style>
+</head>
+
+<body>
+<header>
+ <div class="logo">⚡ NEON REELS</div>
+ <a class="back" href="index.html">← Lobby</a>
+</header>
+
+<main>
+ <section class="poster">
+  <div class="poster-icon">🎰</div>
+  <h1>NEON REELS</h1>
+  <span class="tag">ORIGINAL ARCADE GAME</span>
+ </section>
+
+ <section class="info">
+  <h2>About This Game</h2>
+  <p>
+   Welcome to Neon Reels! Enjoy an original
+   arcade experience with colourful reels,
+   special effects, bonus rounds and exciting
+   virtual-point gameplay.
+  </p>
+
+  <div class="stats">
+   <div class="stat">
+    <b>🎮 Arcade</b>
+    <small>Game Type</small>
+   </div>
+   <div class="stat">
+    <b>🪙 Virtual</b>
+    <small>Points Only</small>
+   </div>
+   <div class="stat">
+    <b>📱 Mobile</b>
+    <small>Device Support</small>
+   </div>
+   <div class="stat">
+    <b>✨ Original</b>
+    <small>Game Design</small>
+   </div>
+  </div>
+
+  <a class="play" href="game.html">▶ PLAY NOW</a>
+  <p class="note">
+   This game uses non-redeemable virtual points.
+   No deposits, cash withdrawals or cash prizes.
+  </p>
+ </section>
+</main>
+</body>
+</html>
