@@ -1,0 +1,266 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Neon Reels</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #101126;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  text-align: center;
+  padding: 22px;
+  color: #ffd66b;
+  font-size: 25px;
+  font-weight: bold;
+}
+
+.container {
+  max-width: 450px;
+  margin: auto;
+  padding: 15px;
+}
+
+.card {
+  background: #211e3b;
+  padding: 20px;
+  border-radius: 18px;
+  margin-bottom: 15px;
+}
+
+.balance {
+  color: #ffd66b;
+  font-size: 25px;
+  font-weight: bold;
+}
+
+.reels {
+  display: flex;
+  gap: 10px;
+  margin: 25px 0;
+}
+
+.reel {
+  flex: 1;
+  background: linear-gradient(#fff1bd,#e6a43c);
+  color: #20142e;
+  padding: 25px 5px;
+  text-align: center;
+  font-size: 45px;
+  font-weight: bold;
+  border-radius: 13px;
+}
+
+button {
+  width: 100%;
+  padding: 15px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(90deg,#ffdb72,#ff9838);
+  font-weight: bold;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.secondary {
+  background: #51416f;
+  color: white;
+  margin-top: 10px;
+}
+
+.result {
+  text-align: center;
+  padding: 15px;
+  color: #ffd66b;
+  font-weight: bold;
+}
+
+.wheel {
+  font-size: 65px;
+  text-align: center;
+  padding: 10px;
+}
+
+.history {
+  color: #d8caff;
+  font-size: 14px;
+  line-height: 2;
+}
+</style>
+</head>
+
+<body>
+
+<header>✦ NEON REELS ✦</header>
+
+<div class="container">
+
+<div class="card">
+  <p>YOUR VIRTUAL BALANCE</p>
+  <div class="balance" id="balance">1000 Points</div>
+</div>
+
+<div class="card">
+
+  <h3>NUMBER REELS</h3>
+
+  <div class="reels">
+    <div class="reel" id="r1">7</div>
+    <div class="reel" id="r2">2</div>
+    <div class="reel" id="r3">9</div>
+  </div>
+
+  <button onclick="spin()">SPIN REELS</button>
+
+  <div class="result" id="result">
+    Welcome to Neon Reels!
+  </div>
+
+</div>
+
+<div class="card">
+
+  <h3>🎡 BONUS WHEEL</h3>
+
+  <div class="wheel">🎡</div>
+
+  <button class="secondary" onclick="bonus()">
+    SPIN BONUS
+  </button>
+
+  <div class="result" id="bonusResult"></div>
+
+</div>
+
+<div class="card">
+  <h3>ROUND HISTORY</h3>
+  <div class="history" id="history">
+    No rounds yet
+  </div>
+</div>
+
+</div>
+
+<script>
+
+let balance = 1000;
+let spinning = false;
+let bonusUsed = false;
+
+function updateBalance() {
+  document.getElementById("balance").innerText =
+    balance + " Points";
+}
+
+function randomNumber() {
+  return Math.floor(Math.random() * 10);
+}
+
+function spin() {
+
+  if (spinning) return;
+
+  if (balance < 10) {
+    document.getElementById("result").innerText =
+      "Not enough virtual points!";
+    return;
+  }
+
+  spinning = true;
+  bonusUsed = false;
+  balance -= 10;
+  updateBalance();
+
+  let count = 0;
+
+  let animation = setInterval(() => {
+
+    document.getElementById("r1").innerText = randomNumber();
+    document.getElementById("r2").innerText = randomNumber();
+    document.getElementById("r3").innerText = randomNumber();
+
+    count++;
+
+    if (count >= 15) {
+
+      clearInterval(animation);
+
+      let a = randomNumber();
+      let b = randomNumber();
+      let c = randomNumber();
+
+      document.getElementById("r1").innerText = a;
+      document.getElementById("r2").innerText = b;
+      document.getElementById("r3").innerText = c;
+
+      let reward = 0;
+
+      if (a === b && b === c) {
+        reward = 80;
+      } else if (a === b || b === c || a === c) {
+        reward = 20;
+      }
+
+      balance += reward;
+      updateBalance();
+
+      document.getElementById("result").innerText =
+        reward > 0
+        ? "Congratulations! +" + reward + " Points"
+        : "No Match! Try Again";
+
+      let history = document.getElementById("history");
+
+      if (history.innerText === "No rounds yet") {
+        history.innerText = "";
+      }
+
+      history.innerHTML =
+        a + " | " + b + " | " + c +
+        " — " + reward + " points<br>" +
+        history.innerHTML;
+
+      spinning = false;
+    }
+
+  }, 100);
+
+}
+
+function bonus() {
+
+  if (bonusUsed) {
+    document.getElementById("bonusResult").innerText =
+      "Bonus already used!";
+    return;
+  }
+
+  bonusUsed = true;
+
+  let rewards = [10, 20, 30, 50];
+  let reward = rewards[
+    Math.floor(Math.random() * rewards.length)
+  ];
+
+  balance += reward;
+  updateBalance();
+
+  document.getElementById("bonusResult").innerText =
+    "You received +" + reward + " Virtual Points!";
+}
+
+</script>
+
+</body>
+</html>
