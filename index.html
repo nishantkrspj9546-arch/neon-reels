@@ -187,36 +187,40 @@ function spin(){
 }
 
 function calculate(){
- let digits=lastNumbers.map(Number);
- let nums=digits.filter(n=>Number.isFinite(n));
- let multiplier=lastEffect==="5x"?5:
-                lastEffect==="2x"?2:1;
- let base=0;
+  const [a,b,c]=lastNumbers.map(Number);
 
- // Original demo scoring rule:
- // Three equal numbers = 100 points.
- // Two equal numbers = 20 points.
- if(nums.length===3){
-  if(nums[0]===nums[1]&&nums[1]===nums[2])base=100;
-  else if(nums[0]===nums[1]||
-          nums[1]===nums[2]||
-          nums[0]===nums[2])base=20;
- }
- win=base*multiplier;
+  const multiplier =
+    lastEffect==="5x" ? 5 :
+    lastEffect==="2x" ? 2 : 1;
 
- if(lastEffect==="SCATTER"){
-  scatterReady=true;
-  $("wheelPanel").style.display="block";
- }
- if(lastEffect==="RESPIN")bonusReady=true;
+  let payout=0;
 
- balance+=win;
- $("message").textContent=win?
- "You won "+win+" virtual points!":
- "No win this round. Try again!";
- update();
+  // Three matching numbers
+  if(a===b && b===c){
+    payout=bet*20;
+  }
+  // Any two matching numbers
+  else if(a===b || b===c || a===c){
+    payout=bet*3;
+  }
+
+  // Multiplier
+  win=payout*multiplier;
+  balance+=win;
+
+  bonusReady=lastEffect==="RESPIN";
+  scatterReady=lastEffect==="SCATTER";
+
+  $("wheelPanel").style.display =
+    scatterReady ? "block" : "none";
+
+  $("message").textContent =
+    win>0
+    ? "YOU WON "+win+" POINTS!"
+    : "NO WIN - TRY AGAIN!";
+
+  update();
 }
-
 function respin(){
  if(busy||!bonusReady)return;
  bonusReady=false;
