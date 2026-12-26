@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Neon Reels V3</title>
+<title>Neon Reels V10</title>
 <style>
 *{box-sizing:border-box}
 body{
@@ -46,14 +46,16 @@ canvas{width:100%;height:100%}
  border:6px ridge gold;padding:6px;
 }
 .reel{
- height:115px;
+ height:115px;min-width:0;
  display:flex;align-items:center;justify-content:center;
  background:linear-gradient(#064b19,#19d84a,#064b19);
  border:4px ridge #ffd64d;border-radius:7px;
  color:#fff36a;font-size:30px;font-weight:900;
  text-shadow:2px 3px 3px #222;
  box-shadow:inset 0 0 15px #001b08;
+ overflow:hidden;
 }
+.reel.special{font-size:16px}
 .reel.spin{animation:roll .12s linear infinite}
 @keyframes roll{
  0%{transform:rotateX(0)}
@@ -99,7 +101,7 @@ button:disabled{opacity:.45}
 <body>
 <header>
  <span>‹ ⟳</span>
- <span>⭐ NEON REELS V3</span>
+ <span>⭐ NEON REELS V10</span>
  <span>DEMO</span>
 </header>
 
@@ -111,14 +113,14 @@ button:disabled{opacity:.45}
  <canvas id="wheel" width="500" height="500"></canvas>
 </div>
 
-<div class="bars">WILD = SUBSTITUTE SYMBOL</div>
-<div class="bars">2x | 5x | RESPIN | SCATTER</div>
+<div class="bars">NUMBER × MULTIPLIER</div>
+<div class="bars">2x | 5x | AUTO RESPIN | SCATTER WHEEL</div>
 
 <div class="reels">
  <div class="reel" id="r1">1</div>
  <div class="reel" id="r2">5</div>
  <div class="reel" id="r3">7</div>
- <div class="reel" id="r4">2x</div>
+ <div class="reel special" id="r4">2x</div>
 </div>
 
 <div class="win">WIN: <span id="win">0</span></div>
@@ -132,38 +134,44 @@ button:disabled{opacity:.45}
 <button class="spinbtn" id="spinBtn" onclick="spin()">SPIN</button>
 
 <div>
- <button id="respinBtn" onclick="respin()" disabled>RESPIN</button>
  <button id="autoBtn" onclick="startAuto()">AUTO 10</button>
+ <button id="stopBtn" onclick="stopAuto()">STOP AUTO</button>
 </div>
 
 <div>
- <button onclick="bonus()">BONUS</button>
  <button id="soundBtn" onclick="toggleSound()">SOUND ON</button>
 </div>
 
 <div class="win">
  BALANCE: <span id="balance">1000</span> PTS
 </div>
+
 <div class="small">
- FREE SPINS: <span id="freeSpins">0</span>
+ TOTAL SPINS: <span id="totalSpins">0</span>
 </div>
+<div class="small">
+ TOTAL WINS: <span id="totalWins">0</span>
+</div>
+<div class="small">
+ WIN RATE: <span id="winRate">0%</span>
+</div>
+
 <div class="small" id="message">
 Virtual points only · No cash value
 </div>
 
 <div id="wheelPanel" class="panel">
  <h2>🎉 LUCKY WHEEL</h2>
- <button id="wheelBtn" onclick="spinWheel()">SPIN WHEEL</button>
+ <p id="wheelMessage">Wheel spinning...</p>
 </div>
 
 <div class="panel">
- <b>PAYTABLE</b>
- <p>Three matching symbols = 20x Bet</p>
- <p>Two matching symbols = 3x Bet</p>
- <p>Three Wilds = 50x Bet</p>
- <p>Two Scatter = 2x Bet + 2 Free Spins</p>
- <p>Three Scatter = 5x Bet + 5 Free Spins</p>
- <p>Multiplier: 2x / 5x</p>
+ <b>WINNING RULES</b>
+ <p>Number + 2x = Number × 2</p>
+ <p>Number + 5x = Number × 5</p>
+ <p>RESPIN = Automatic 3 box respin</p>
+ <p>SCATTER = Number + Lucky Wheel prize</p>
+ <p>Final total added to virtual balance</p>
 </div>
 
 <div class="panel">
@@ -173,13 +181,13 @@ Virtual points only · No cash value
 </div>
 
 <div id="celebration">
- <div>🏆 BIG WIN! 🏆</div>
+ <div>🏆 WIN! 🏆</div>
  <div id="celebrationPoints"></div>
  <button onclick="closeCelebration()">CONTINUE</button>
 </div>
 
 <script>
-const symbols=["1","5","7","9","J","W","S"];
+const symbols=["0","1","2","3","4","5","6","7","8","9"];
 const effects=["2x","5x","RESPIN","SCATTER"];
 const prizes=[25,50,75,100,150,250,500,1000];
 
@@ -189,43 +197,44 @@ let win=0;
 let lastNumbers=[];
 let lastEffect="2x";
 let busy=false;
-let bonusReady=false;
-let scatterReady=false;
-let freeSpins=0;
 let autoRemaining=0;
 let autoRunning=false;
 let soundOn=true;
 let audioContext=null;
 let history=[];
-let totalSpins = Number(localStorage.getItem("neon_total_spins")) || 0;
-let totalWins = Number(localStorage.getItem("neon_total_wins")) || 0;
+
+let totalSpins=Number(localStorage.getItem("neon_total_spins"))||0;
+let totalWins=Number(localStorage.getItem("neon_total_wins"))||0;
+
 const $=id=>document.getElementById(id);
 
 function saveGame(){
-  try{
-    localStorage.setItem("neon_balance", balance);
-    localStorage.setItem("neon_bet", bet);
-    localStorage.setItem("neon_win", win);
-    localStorage.setItem("neon_freeSpins", freeSpins);
-    localStorage.setItem("neon_history", JSON.stringify(history));
-   localStorage.setItem("neon_total_spins", totalSpins);
-localStorage.setItem("neon_total_wins", totalWins);
-  }catch(e){
-    console.log("Save error:", e);
-  }
+ try{
+  localStorage.setItem("neon_balance",balance);
+  localStorage.setItem("neon_bet",bet);
+  localStorage.setItem("neon_win",win);
+  localStorage.setItem("neon_history",JSON.stringify(history));
+  localStorage.setItem("neon_total_spins",totalSpins);
+  localStorage.setItem("neon_total_wins",totalWins);
+ }catch(e){
+  console.log("Save error:",e);
+ }
 }
 
 function update(){
-  $("balance").textContent = balance;
-  $("bet").textContent = bet;
-  $("win").textContent = win;
-  $("freeSpins").textContent = freeSpins;
+ $("balance").textContent=balance;
+ $("bet").textContent=bet;
+ $("win").textContent=win;
+ $("totalSpins").textContent=totalSpins;
+ $("totalWins").textContent=totalWins;
 
-  $("respinBtn").disabled = !bonusReady || busy;
-  $("spinBtn").disabled = busy;
-  $("autoBtn").disabled = busy;
+ $("winRate").textContent=
+  totalSpins?((totalWins/totalSpins)*100).toFixed(1)+"%":"0%";
 
-  saveGame();
+ $("spinBtn").disabled=busy;
+ $("autoBtn").disabled=busy||autoRunning;
+
+ saveGame();
 }
 
 function random(a){
@@ -240,9 +249,14 @@ function changeBet(n){
 
 function addHistory(text){
  history.unshift(text);
- history=history.slice(0,8);
- $("historyList").innerHTML=
- history.map(x=>"<div>"+x+"</div>").join("");
+ history=history.slice(0,20);
+
+ $("historyList").innerHTML="";
+ history.forEach(item=>{
+  const div=document.createElement("div");
+  div.textContent=item;
+  $("historyList").appendChild(div);
+ });
 }
 
 function playSound(freq=700){
@@ -265,166 +279,130 @@ function toggleSound(){
  $("soundBtn").textContent=soundOn?"SOUND ON":"SOUND OFF";
 }
 
-function spin(autoMode=false){
+function startReelAnimation(ids){
+ ids.forEach(id=>$(id).classList.add("spin"));
+}
+
+function stopReelAnimation(ids){
+ ids.forEach(id=>$(id).classList.remove("spin"));
+}
+
+function generateNumbers(){
+ lastNumbers=[
+  random(symbols),
+  random(symbols),
+  random(symbols)
+ ];
+
+ lastNumbers.forEach((v,i)=>{
+  $("r"+(i+1)).textContent=v;
+ });
+}
+
+function getNumber(){
+ return Number(lastNumbers.join(""));
+}
+
+function spin(){
  if(busy)return;
 
- const usingFree=freeSpins>0;
- totalSpins++;
-
- if(!usingFree && balance<bet){
+ if(balance<bet){
   $("message").textContent="Not enough virtual points!";
   stopAuto();
   return;
  }
 
- if(usingFree)freeSpins--;
- else balance-=bet;
-
+ balance-=bet;
  win=0;
  busy=true;
- bonusReady=false;
- scatterReady=false;
+ totalSpins++;
+
  $("wheelPanel").style.display="none";
+ $("message").textContent="SPINNING...";
  update();
  playSound(450);
 
  const ids=["r1","r2","r3","r4"];
- ids.forEach(id=>$(id).classList.add("spin"));
+ startReelAnimation(ids);
 
  setTimeout(()=>{
-  lastNumbers=[
-   random(symbols),random(symbols),random(symbols)
-  ];
-  lastEffect=random(effects);
+  generateNumbers();
 
-  lastNumbers.forEach((v,i)=>{
-   $(ids[i]).textContent=v;
-  });
+  lastEffect=random(effects);
   $("r4").textContent=lastEffect;
 
-  ids.forEach(id=>$(id).classList.remove("spin"));
-
-  calculate();
-
-  busy=false;
-  update();
-
-  if(autoMode && autoRunning){
-   autoRemaining--;
-   if(autoRemaining>0){
-    setTimeout(()=>runAuto(),2200);
-   }else{
-    stopAuto();
-   }
-  }
+  stopReelAnimation(ids);
+  finishFirstSpin();
  },1300);
 }
 
-function calculate(){
- const nums=lastNumbers;
- const scatterCount=nums.filter(x=>x==="S").length;
- const wildCount=nums.filter(x=>x==="W").length;
+function finishFirstSpin(){
 
- let payout=0;
+ if(lastEffect==="RESPIN"){
+  $("message").textContent="RESPIN ACTIVATED!";
+  busy=true;
+  update();
 
- if(wildCount===3){
-  payout=bet*50;
- }else{
-  const normal=nums.filter(x=>x!=="W"&&x!=="S");
-  const unique=[...new Set(normal)];
+  const ids=["r1","r2","r3"];
+  startReelAnimation(ids);
 
-  if(scatterCount===3){
-   freeSpins+=5;
-   payout=bet*5;
-  }else if(scatterCount===2){
-   freeSpins+=2;
-   payout=bet*2;
-  }else if(unique.length===1 && normal.length>0){
-   payout=bet*20;
-  }else if(normal.length>=2 && unique.length===1){
-   payout=bet*3;
-  }else if(wildCount>=1 && normal.length>=1){
-   payout=bet*3;
-  }
+  setTimeout(()=>{
+   generateNumbers();
+   stopReelAnimation(ids);
+
+   $("r4").textContent="RESPIN";
+
+   const number=getNumber();
+
+   $("message").textContent=
+    "RESPIN RESULT: "+number;
+
+   finishWin(number,"RESPIN");
+  },1300);
+
+  return;
  }
 
- const multiplier=
-  lastEffect==="5x"?5:
-  lastEffect==="2x"?2:1;
+ if(lastEffect==="SCATTER"){
+  $("message").textContent="SCATTER! LUCKY WHEEL ACTIVATED!";
+  spinWheelAutomatically();
+  return;
+ }
 
- win=payout*multiplier;
- if(win > 0){
-  totalWins++;
+ const multiplier=lastEffect==="5x"?5:2;
+ const number=getNumber();
+ const amount=number*multiplier;
+
+ $("message").textContent=
+  number+" × "+multiplier+" = "+amount;
+
+ finishWin(amount,lastEffect);
 }
- balance+=win;
 
- bonusReady=lastEffect==="RESPIN";
- scatterReady=lastEffect==="SCATTER";
+function finishWin(amount,resultType){
+ win=amount;
+ balance+=amount;
 
- $("wheelPanel").style.display=
-  scatterReady?"block":"none";
-
- let msg=win>0?
-  "YOU WON "+win+" POINTS!":
-  "NO WIN - TRY AGAIN!";
-
- if(scatterCount>=2){
-  msg+=" FREE SPINS UNLOCKED!";
- }
-
- $("message").textContent=msg;
-
- if(win>0){
-  ["r1","r2","r3","r4"].forEach(id=>{
-   $(id).classList.add("win-effect");
-   setTimeout(()=>$(id).classList.remove("win-effect"),1500);
-  });
-  showCelebration(win);
+ if(amount>0){
+  totalWins++;
+  showCelebration(amount);
   playSound(900);
+
+  ["r1","r2","r3"].forEach(id=>{
+   $(id).classList.add("win-effect");
+   setTimeout(()=>{
+    $(id).classList.remove("win-effect");
+   },1500);
+  });
  }
 
  addHistory(
-  nums.join("-")+" | "+lastEffect+" | "+win+" pts"
+  lastNumbers.join("")+" | "+resultType+" | "+amount+" pts"
  );
 
+ busy=false;
  update();
-}
-
-function respin(){
- if(busy||!bonusReady)return;
-
- bonusReady=false;
- busy=true;
- update();
-
- const ids=["r1","r2","r3"];
- ids.forEach(id=>$(id).classList.add("spin"));
-
- setTimeout(()=>{
-  lastNumbers=[
-   random(symbols),random(symbols),random(symbols)
-  ];
-  lastNumbers.forEach((v,i)=>{
-   $(ids[i]).textContent=v;
-  });
-  ids.forEach(id=>$(id).classList.remove("spin"));
-
-  lastEffect="2x";
-  $("r4").textContent="2x";
-  busy=false;
-
-  calculate();
-  $("message").textContent="RESPIN COMPLETED!";
-  update();
- },1000);
-}
-
-function bonus(){
- if(busy||!scatterReady){
-  $("message").textContent="Get SCATTER to unlock Wheel!";
-  return;
- }
- spinWheel();
+ continueAuto();
 }
 
 const canvas=$("wheel");
@@ -432,18 +410,22 @@ const ctx=canvas.getContext("2d");
 
 function drawWheel(rotation=0){
  const cx=250,cy=250,r=235;
+ const segment=2*Math.PI/prizes.length;
+
  ctx.clearRect(0,0,500,500);
 
  prizes.forEach((p,i)=>{
-  const a=rotation+i*2*Math.PI/prizes.length;
+  const a=rotation+i*segment;
+
   ctx.beginPath();
   ctx.moveTo(cx,cy);
-  ctx.arc(cx,cy,r,a,a+2*Math.PI/prizes.length);
+  ctx.arc(cx,cy,r,a,a+segment);
   ctx.closePath();
 
   ctx.fillStyle=[
    "#f8d64a","#0c9a27","#d32b17","#ffe875"
   ][i%4];
+
   ctx.fill();
   ctx.strokeStyle="#ffce38";
   ctx.lineWidth=7;
@@ -451,7 +433,7 @@ function drawWheel(rotation=0){
 
   ctx.save();
   ctx.translate(cx,cy);
-  ctx.rotate(a+Math.PI/prizes.length);
+  ctx.rotate(a+segment/2);
   ctx.fillStyle="#103b13";
   ctx.font="bold 32px Arial";
   ctx.textAlign="center";
@@ -472,19 +454,24 @@ function drawWheel(rotation=0){
  ctx.textAlign="center";
  ctx.fillText("★",cx,cy+14);
 }
+
 drawWheel();
 
-function spinWheel(){
- if(busy||!scatterReady)return;
+function spinWheelAutomatically(){
 
  busy=true;
- scatterReady=false;
+ $("wheelPanel").style.display="block";
+ $("wheelMessage").textContent="Wheel spinning...";
  update();
 
  const index=Math.floor(Math.random()*prizes.length);
  const prize=prizes[index];
+
  const segment=2*Math.PI/prizes.length;
- const target=5*2*Math.PI+(2*Math.PI-index*segment);
+
+ // Wheel pointer ke neeche selected prize rokna
+ const target=
+  5*2*Math.PI-Math.PI/2-(index+.5)*segment;
 
  const start=performance.now();
  const duration=4000;
@@ -492,32 +479,47 @@ function spinWheel(){
  function animate(now){
   const p=Math.min((now-start)/duration,1);
   const eased=1-Math.pow(1-p,4);
+
   drawWheel(target*eased);
 
   if(p<1){
    requestAnimationFrame(animate);
   }else{
-   balance+=prize;
-   win=prize;
-   $("message").textContent="WHEEL BONUS: "+prize+" POINTS!";
+
+   // Scatter par number + wheel prize
+   const number=getNumber();
+   const finalTotal=number+prize;
+
+   $("wheelMessage").textContent=
+    "NUMBER "+number+" + WHEEL "+prize+" = "+finalTotal;
+
+   $("message").textContent=
+    number+" + "+prize+" = "+finalTotal+" POINTS!";
+
    $("wheelPanel").style.display="none";
-   addHistory("Lucky Wheel: "+prize+" pts");
-   busy=false;
-   update();
-   showCelebration(prize);
+
+   // Combined amount ko ek hi baar balance mein add karna
+   finishWin(finalTotal,"SCATTER");
+
+   addHistory(
+    "SCATTER: "+number+" + "+prize+" = "+finalTotal+" pts"
+   );
   }
  }
+
  requestAnimationFrame(animate);
 }
 
 function showCelebration(amount){
  if(amount<=0)return;
+
  $("celebrationPoints").textContent=
   "+"+amount+" VIRTUAL POINTS";
+
  $("celebration").style.display="flex";
 
  if(autoRunning){
-  setTimeout(closeCelebration,1300);
+  setTimeout(closeCelebration,1200);
  }
 }
 
@@ -527,6 +529,7 @@ function closeCelebration(){
 
 function startAuto(){
  if(busy||autoRunning)return;
+
  autoRemaining=10;
  autoRunning=true;
  $("message").textContent="AUTO SPIN STARTED";
@@ -536,57 +539,74 @@ function startAuto(){
 function runAuto(){
  if(!autoRunning)return;
 
- if(freeSpins<=0 && balance<bet){
+ if(balance<bet){
   stopAuto();
   $("message").textContent="Auto stopped: balance low";
   return;
  }
 
- spin(true);
+ spin();
+}
+
+function continueAuto(){
+ if(!autoRunning)return;
+
+ autoRemaining--;
+
+ if(autoRemaining>0){
+  setTimeout(()=>{
+   if(autoRunning)runAuto();
+  },1800);
+ }else{
+  stopAuto();
+ }
 }
 
 function stopAuto(){
  autoRunning=false;
  autoRemaining=0;
- $("message").textContent="AUTO SPIN STOPPED";
+
+ if(!busy){
+  $("message").textContent="AUTO SPIN STOPPED";
+ }
+
  update();
 }
+
 try{
-  const savedBalance = localStorage.getItem("neon_balance");
-  const savedBet = localStorage.getItem("neon_bet");
-  const savedWin = localStorage.getItem("neon_win");
-  const savedFreeSpins = localStorage.getItem("neon_freeSpins");
-  const savedHistory = localStorage.getItem("neon_history");
+ const savedBalance=localStorage.getItem("neon_balance");
+ const savedBet=localStorage.getItem("neon_bet");
+ const savedWin=localStorage.getItem("neon_win");
+ const savedHistory=localStorage.getItem("neon_history");
 
-  if(savedBalance !== null)
-    balance = Math.max(0, Number(savedBalance) || 0);
+ if(savedBalance!==null)
+  balance=Math.max(0,Number(savedBalance)||0);
 
-  if(savedBet !== null)
-    bet = Math.max(1, Math.min(50, Number(savedBet) || 5));
+ if(savedBet!==null)
+  bet=Math.max(1,Math.min(50,Number(savedBet)||5));
 
-  if(savedWin !== null)
-    win = Math.max(0, Number(savedWin) || 0);
+ if(savedWin!==null)
+  win=Math.max(0,Number(savedWin)||0);
 
-  if(savedFreeSpins !== null)
-    freeSpins = Math.max(0, Number(savedFreeSpins) || 0);
+ if(savedHistory){
+  const parsed=JSON.parse(savedHistory);
+  if(Array.isArray(parsed)){
+   history=parsed.slice(0,20);
 
-  if(savedHistory){
-    const parsed = JSON.parse(savedHistory);
-    if(Array.isArray(parsed)){
-      history = parsed.slice(0, 50);
-      $("historyList").innerHTML = "";
-      history.forEach(item => {
-        const div = document.createElement("div");
-        div.textContent = item;
-        $("historyList").appendChild(div);
-      });
-    }
+   $("historyList").innerHTML="";
+   history.forEach(item=>{
+    const div=document.createElement("div");
+    div.textContent=item;
+    $("historyList").appendChild(div);
+   });
   }
+ }
 }catch(e){
-  console.log("Load error:", e);
+ console.log("Load error:",e);
 }
 
 update();
+
 </script>
 </body>
 </html>
