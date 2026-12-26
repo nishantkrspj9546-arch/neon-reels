@@ -216,8 +216,164 @@ Virtual points only · No cash value
  <div id="celebrationPoints"></div>
  <button onclick="closeCelebration()">CONTINUE</button>
 </div>
-
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script>
+ const firebaseConfig = {
+  apiKey: "AIzaSyCvT_9GkVf4rUx4qvwtI7NeuXC3s318fzw",
+  authDomain: "neon-reels-2d495.firebaseapp.com",
+  projectId: "neon-reels-2d495",
+  storageBucket: "neon-reels-2d495.firebasestorage.app",
+  messagingSenderId: "192802425010",
+  appId: "1:192802425010:web:0601a75df75d98761ee1ab"
+};
+
+firebase.initializeApp(firebaseConfig);
+
+const auth = firebase.auth();
+const API_URL =
+  "https://neon-reels-api.nishantkrspj9546.workers.dev";
+
+let currentUser = null;
+let playerProfile = null;
+
+async function apiRequest(path, method = "GET", body = null) {
+  const token = await currentUser.getIdToken();
+
+  const res = await fetch(API_URL + path, {
+    method,
+    headers: {
+      "Authorization": "Bearer " + token,
+      "Content-Type": "application/json"
+    },
+    body: body ? JSON.stringify(body) : null
+  });
+
+  const data = await res.json();
+
+  if (!res.ok) {
+    throw new Error(data.error || "Server error");
+  }
+
+  return data;
+}
+
+async function registerUser() {
+  const email = document.getElementById("authEmail").value.trim();
+  const password = document.getElementById("authPassword").value;
+  const referralCode =
+    document.getElementById("referralInput").value.trim();
+pendingReferralCode = referralCode;
+  try {
+    $("authMessage").textContent = "Creating account...";
+
+    const credential = await auth.createUserWithEmailAndPassword(
+      email, password
+    );
+
+    currentUser = credential.user;
+
+
+    $("authMessage").textContent = "Account created successfully!";
+  } catch (error) {
+    $("authMessage").textContent = error.message;
+  }
+}
+
+async function loginUser() {
+  const email = $("authEmail").value.trim();
+  const password = $("authPassword").value;
+
+  try {
+    $("authMessage").textContent = "Logging in...";
+
+    await auth.signInWithEmailAndPassword(email, password);
+
+    $("authMessage").textContent = "Login successful!";
+  } catch (error) {
+    $("authMessage").textContent = error.message;
+  }
+}
+
+async function loadPlayerProfile(referralCode = "") {
+  const result = await apiRequest("/api/profile", "POST", {
+    referralCode
+  });
+
+  playerProfile = result.profile;
+  showAccount();
+  await loadReferralCount();
+}
+
+function showAccount() {
+  $("loginForm").style.display = "none";
+  $("accountInfo").style.display = "block";
+
+  $("playerEmail").textContent = currentUser.email;
+  $("playerId").textContent = playerProfile.player_id;
+  $("myReferral").textContent = playerProfile.referral_code;
+  $("authMessage").textContent = "Welcome to Neon Reels!";
+}
+
+async function loadReferralCount() {
+  const result = await apiRequest("/api/referrals");
+
+  $("referralCount").textContent =
+    result.referrals.length;
+}
+
+async function copyReferral() {
+  if (!playerProfile) return;
+
+  try {
+    await navigator.clipboard.writeText(
+      playerProfile.referral_code
+    );
+    $("authMessage").textContent = "Referral code copied!";
+  } catch (error) {
+    $("authMessage").textContent =
+      "Referral code: " + playerProfile.referral_code;
+  }
+}
+
+async function logoutUser() {
+  await auth.signOut();
+}
+
+async function resetPassword() {
+  const email = $("authEmail").value.trim();
+
+  if (!email) {
+    $("authMessage").textContent = "Enter your email first.";
+    return;
+  }
+
+  try {
+    await auth.sendPasswordResetEmail(email);
+    $("authMessage").textContent =
+      "Password reset email sent.";
+  } catch (error) {
+    $("authMessage").textContent = error.message;
+  }
+}
+
+auth.onAuthStateChanged(async user => {
+  currentUser = user;
+
+  if (!user) {
+    playerProfile = null;
+    $("loginForm").style.display = "block";
+    $("accountInfo").style.display = "none";
+    $("authMessage").textContent = "Please login or signup.";
+    return;
+  }
+
+  try {
+    await loadPlayerProfile();
+  } catch (error) {
+    $("authMessage").textContent = error.message;
+  }
+});
 const symbols=["0","1","2","3","4","5","6","7","8","9"];
 const effects=["2x","5x","RESPIN","SCATTER"];
 const prizes=[25,50,75,100,150,250,500,1000];
@@ -635,7 +791,24 @@ try{
 }catch(e){
  console.log("Load error:",e);
 }
+auth.onAuthStateChanged(async user => {
+  currentUser = user;
 
+  if (!user) {
+    playerProfile = null;
+    $("loginForm").style.display = "block";
+    $("accountInfo").style.display = "none";
+    $("authMessage").textContent = "Please login or signup.";
+    return;
+  }
+
+  try {
+    await loadPlayerProfile(pendingReferralCode);
+    pendingReferralCode = "";
+  } catch (error) {
+    $("authMessage").textContent = error.message;
+  }
+});
 update();
 
 </script>
