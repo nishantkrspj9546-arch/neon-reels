@@ -197,7 +197,8 @@ let autoRunning=false;
 let soundOn=true;
 let audioContext=null;
 let history=[];
-
+let totalSpins = Number(localStorage.getItem("neon_total_spins")) || 0;
+let totalWins = Number(localStorage.getItem("neon_total_wins")) || 0;
 const $=id=>document.getElementById(id);
 
 function saveGame(){
@@ -207,6 +208,8 @@ function saveGame(){
     localStorage.setItem("neon_win", win);
     localStorage.setItem("neon_freeSpins", freeSpins);
     localStorage.setItem("neon_history", JSON.stringify(history));
+   localStorage.setItem("neon_total_spins", totalSpins);
+localStorage.setItem("neon_total_wins", totalWins);
   }catch(e){
     console.log("Save error:", e);
   }
@@ -266,6 +269,7 @@ function spin(autoMode=false){
  if(busy)return;
 
  const usingFree=freeSpins>0;
+ totalSpins++;
 
  if(!usingFree && balance<bet){
   $("message").textContent="Not enough virtual points!";
@@ -349,6 +353,9 @@ function calculate(){
   lastEffect==="2x"?2:1;
 
  win=payout*multiplier;
+ if(win > 0){
+  totalWins++;
+}
  balance+=win;
 
  bonusReady=lastEffect==="RESPIN";
