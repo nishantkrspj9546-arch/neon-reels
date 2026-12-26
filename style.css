@@ -1,14 +1,15 @@
 
 * {
+  margin: 0;
+  padding: 0;
   box-sizing: border-box;
 }
 
 body {
-  margin: 0;
-  background:
-    radial-gradient(circle at top, #352052, #101126 65%);
+  background: radial-gradient(circle at top, #352052, #101126 65%);
   color: white;
   font-family: Arial, sans-serif;
+  min-height: 100vh;
 }
 
 header {
@@ -27,7 +28,7 @@ header {
 }
 
 .card {
-  background: linear-gradient(145deg,#292344,#19172f);
+  background: linear-gradient(145deg, #292344, #19172f);
   border: 1px solid #51416f;
   border-radius: 20px;
   padding: 20px;
@@ -56,12 +57,7 @@ header {
   font-size: 48px;
   font-weight: 900;
   color: #251631;
-  background: linear-gradient(
-    180deg,
-    #fff4c8,
-    #e9ac48,
-    #fff0b0
-  );
+  background: linear-gradient(180deg, #fff4c8, #e9ac48, #fff0b0);
   border: 3px solid #ffdc83;
   box-shadow: 0 0 18px #ffbd4b55;
 }
@@ -71,7 +67,7 @@ button {
   padding: 16px;
   border: none;
   border-radius: 13px;
-  background: linear-gradient(90deg,#ffe27d,#ff9638);
+  background: linear-gradient(90deg, #ffe27d, #ff9638);
   color: #251631;
   font-size: 16px;
   font-weight: 900;
@@ -84,7 +80,7 @@ button:active {
 }
 
 .secondary {
-  background: linear-gradient(90deg,#6650a5,#392c68);
+  background: linear-gradient(90deg, #6650a5, #392c68);
   color: white;
 }
 
@@ -103,24 +99,16 @@ button:active {
 }
 
 @keyframes glow {
-  from { filter: drop-shadow(0 0 5px gold); }
-  to { filter: drop-shadow(0 0 22px orange); }
+  from {
+    filter: drop-shadow(0 0 5px gold);
+  }
+  to {
+    filter: drop-shadow(0 0 22px orange);
+  }
 }
 
 .history {
   color: #e2d8ff;
   line-height: 2;
   font-size: 14px;
-}
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-body {
-    background: #080812;
-    color: #ffffff;
-    font-family: Arial, sans-serif;
-    min-height: 100vh;
 }
