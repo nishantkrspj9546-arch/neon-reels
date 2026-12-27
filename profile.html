@@ -8,181 +8,104 @@
 
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-
 body{
  background:radial-gradient(circle at top,#254b36,#101814 55%,#080d0a);
- color:white;font-family:Arial,sans-serif;
- min-height:100vh;padding-bottom:35px
+ color:white;font-family:Arial,sans-serif;min-height:100vh;padding-bottom:35px
 }
-
 header{
- height:65px;padding:0 16px;
- display:flex;align-items:center;justify-content:space-between;
- background:linear-gradient(145deg,#263b30,#111a15);
- border-bottom:1px solid #506b56;
- box-shadow:0 5px 20px #0009
+ height:65px;padding:0 16px;display:flex;align-items:center;
+ justify-content:space-between;background:linear-gradient(145deg,#263b30,#111a15);
+ border-bottom:1px solid #506b56;box-shadow:0 5px 20px #0009
 }
-
-.logo{font-size:21px;font-weight:900;color:#35f5a4;
- text-shadow:0 0 12px #16ed9b}
-
+.logo{font-size:21px;font-weight:900;color:#35f5a4;text-shadow:0 0 12px #16ed9b}
 .back{
- color:white;text-decoration:none;
- background:#304337;padding:10px 13px;
+ color:white;text-decoration:none;background:#304337;padding:10px 13px;
  border-radius:9px;border:1px solid #526b56
 }
-
 main{max-width:700px;margin:auto;padding:18px}
-
 .card{
  background:linear-gradient(145deg,#293d30,#131e16);
- border:1px solid #506b56;border-radius:17px;
- padding:20px;margin-bottom:17px;
+ border:1px solid #506b56;border-radius:17px;padding:20px;margin-bottom:17px;
  box-shadow:0 10px 22px #0008,inset 0 1px 2px #ffffff18
 }
-
 .profile{text-align:center;padding:27px 20px}
-
 .avatar{
- width:95px;height:95px;margin:auto;
- border-radius:50%;display:flex;align-items:center;
- justify-content:center;font-size:48px;
+ width:95px;height:95px;margin:auto;border-radius:50%;
+ display:flex;align-items:center;justify-content:center;font-size:48px;
  background:linear-gradient(145deg,#6bffc2,#087e50);
- border:4px solid #c1ffe0;
- box-shadow:0 0 25px #20e99b55,0 8px 15px #0008
+ border:4px solid #c1ffe0;box-shadow:0 0 25px #20e99b55,0 8px 15px #0008
 }
-
 .profile h1{font-size:24px;margin-top:15px}
 .profile p{color:#9fb5a5;margin-top:7px;font-size:13px}
-
 .level{
- display:inline-block;margin-top:13px;padding:7px 16px;
- border-radius:20px;background:#324b38;
- color:#64ffb0;font-size:12px;font-weight:bold
+ display:inline-block;margin-top:13px;padding:7px 16px;border-radius:20px;
+ background:#324b38;color:#64ffb0;font-size:12px;font-weight:bold
 }
-
 .section-title{font-size:19px;margin-bottom:16px}
-
-.stats{
- display:grid;grid-template-columns:repeat(2,1fr);gap:12px
-}
-
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
 .stat{
- background:#192b20;padding:17px 10px;
- border-radius:12px;text-align:center;
- border:1px solid #405b47
+ background:#192b20;padding:17px 10px;border-radius:12px;
+ text-align:center;border:1px solid #405b47
 }
-
-.stat strong{
- display:block;font-size:23px;color:#55f4a6;
- margin-bottom:7px
-}
-
+.stat strong{display:block;font-size:23px;color:#55f4a6;margin-bottom:7px}
 .stat small{color:#afc1b3;font-size:12px}
-
 .balance{
- text-align:center;
- background:linear-gradient(135deg,#124d35,#233d25,#72501b)
+ text-align:center;background:linear-gradient(135deg,#124d35,#233d25,#72501b)
 }
-
 .balance h2{font-size:15px;color:#d7e8da}
-
-.balance strong{
- display:block;font-size:32px;color:#76ffb7;margin:13px
-}
-
+.balance strong{display:block;font-size:32px;color:#76ffb7;margin:13px}
 .input{
- width:100%;padding:14px;margin-top:12px;
- background:#101a14;border:1px solid #516b57;
- color:white;border-radius:9px;font-size:15px
+ width:100%;padding:14px;margin-top:12px;background:#101a14;
+ border:1px solid #516b57;color:white;border-radius:9px;font-size:15px
 }
-
 .btn{
- width:100%;padding:14px;margin-top:12px;
- border:0;border-radius:10px;
- background:linear-gradient(180deg,#6affc0,#0ac17b);
- color:#062719;font-weight:900;font-size:15px;
- box-shadow:0 5px 0 #08794d;cursor:pointer
+ width:100%;padding:14px;margin-top:12px;border:0;border-radius:10px;
+ background:linear-gradient(180deg,#6affc0,#0ac17b);color:#062719;
+ font-weight:900;font-size:15px;box-shadow:0 5px 0 #08794d;cursor:pointer
 }
-
-.btn:active{
- transform:translateY(3px);
- box-shadow:0 2px 0 #08794d
-}
-
 .btn:disabled{opacity:.6;cursor:not-allowed}
-
 .secondary{
  background:linear-gradient(145deg,#3a4c40,#25352b);
  color:white;box-shadow:0 4px 0 #17241b
 }
-
 .menu{
  display:flex;align-items:center;justify-content:space-between;
- padding:15px 0;border-bottom:1px solid #ffffff18;
- color:#dce9df;font-size:14px
+ padding:15px 0;border-bottom:1px solid #ffffff18;color:#dce9df;font-size:14px
 }
-
 .menu:last-child{border:0}
 .menu span:last-child{color:#57f4a8}
-
-.note{
- font-size:12px;color:#9eafa3;line-height:1.7;
- text-align:center;margin-top:15px
-}
-
-.amount-options{
- display:grid;grid-template-columns:repeat(3,1fr);
- gap:9px;margin-top:12px
-}
-
+.note{font-size:12px;color:#9eafa3;line-height:1.7;text-align:center;margin-top:15px}
+.amount-options{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:12px}
 .amount-btn{
- background:#192b20;color:#68ffb3;
- border:1px solid #506b56;padding:12px 5px;
- border-radius:9px;font-weight:bold;cursor:pointer
+ background:#192b20;color:#68ffb3;border:1px solid #506b56;
+ padding:12px 5px;border-radius:9px;font-weight:bold;cursor:pointer
 }
-
-.amount-btn:active{background:#087e50}
-
 .qr-box{
- display:none;margin-top:18px;
- padding:18px;background:#fff;
+ display:none;margin-top:18px;padding:18px;background:#fff;
  border-radius:14px;text-align:center;color:#111
 }
-
-.qr-box img{
- width:100%;max-width:270px;
- height:auto;display:block;margin:12px auto
-}
-
+.qr-box img{width:100%;max-width:270px;height:auto;display:block;margin:12px auto}
 .qr-box h3{color:#087e50}
 .qr-box p{margin:8px;font-weight:bold}
-
 .status{
- display:none;padding:12px;margin-top:12px;
- border-radius:9px;background:#263b30;
- color:#75ffb5;text-align:center;font-size:13px
+ display:none;padding:12px;margin-top:12px;border-radius:9px;
+ background:#263b30;color:#75ffb5;text-align:center;font-size:13px
 }
-
 .transaction{
- background:#192b20;border:1px solid #405b47;
- padding:13px;border-radius:10px;margin-top:10px;
- font-size:13px;line-height:1.8;overflow-wrap:anywhere
+ background:#192b20;border:1px solid #405b47;padding:13px;
+ border-radius:10px;margin-top:10px;font-size:13px;line-height:1.8;
+ overflow-wrap:anywhere
 }
-
 .pending{color:#ffd36a}
 .approved{color:#69ffae}
 .rejected{color:#ff8585}
-
 @media(max-width:400px){
- .logo{font-size:18px}
- main{padding:12px}
+ .logo{font-size:18px}main{padding:12px}
 }
 </style>
 </head>
 
 <body>
-
 <header>
  <div class="logo">⚡ NEON REELS</div>
  <a href="index.html" class="back">← Home</a>
@@ -197,7 +120,6 @@ main{max-width:700px;margin:auto;padding:18px}
  <span class="level">⭐ MEMBER</span>
 </section>
 
-<!-- EXISTING WALLET -->
 <section class="card balance">
  <h2>MY WALLET BALANCE</h2>
  <strong id="balance">₹0</strong>
@@ -206,24 +128,17 @@ main{max-width:700px;margin:auto;padding:18px}
 
 <section class="card">
  <h2 class="section-title">💰 Add Money</h2>
-
  <p style="color:#afc1b3;font-size:13px">
  Select or enter your payment amount.
  </p>
-
  <div class="amount-options">
   <button class="amount-btn" onclick="selectAmount(100)">₹100</button>
   <button class="amount-btn" onclick="selectAmount(500)">₹500</button>
   <button class="amount-btn" onclick="selectAmount(1000)">₹1,000</button>
  </div>
-
- <input type="number" id="depositAmount"
-  class="input" placeholder="Enter amount (₹)"
-  min="1" max="10000">
-
- <button class="btn" onclick="showPaymentQR()">
-  SHOW PAYMENT QR
- </button>
+ <input type="number" id="depositAmount" class="input"
+  placeholder="Enter amount (₹)" min="1" max="10000">
+ <button class="btn" onclick="showPaymentQR()">SHOW PAYMENT QR</button>
 
  <div class="qr-box" id="qrBox">
   <h3>SCAN & PAY</h3>
@@ -235,19 +150,12 @@ main{max-width:700px;margin:auto;padding:18px}
 
  <div id="paymentForm" style="display:none">
   <input type="text" id="utrNumber" class="input"
-   placeholder="Enter UTR / Transaction ID"
-   maxlength="32">
+   placeholder="Enter UTR / Transaction ID" maxlength="32">
   <button class="btn" id="submitPaymentButton"
-   onclick="submitPaymentRequest()">
-   SUBMIT PAYMENT REQUEST
-  </button>
+   onclick="submitPaymentRequest()">SUBMIT PAYMENT REQUEST</button>
  </div>
-
  <div class="status" id="paymentStatus"></div>
-
- <p class="note">
-  Payment requests are submitted for manual verification.
- </p>
+ <p class="note">Payment requests are submitted for manual verification.</p>
 </section>
 
 <section class="card">
@@ -255,9 +163,7 @@ main{max-width:700px;margin:auto;padding:18px}
  <div id="transactions">
   <p class="note">Loading transactions...</p>
  </div>
- <button class="btn secondary" onclick="loadTransactions()">
-  REFRESH HISTORY
- </button>
+ <button class="btn secondary" onclick="loadTransactions()">REFRESH HISTORY</button>
 </section>
 
 <section class="card">
@@ -272,8 +178,7 @@ main{max-width:700px;margin:auto;padding:18px}
 
 <section class="card">
  <h2 class="section-title">👤 Edit Profile</h2>
- <input id="nameInput" class="input"
-  maxlength="20" placeholder="Enter your name">
+ <input id="nameInput" class="input" maxlength="20" placeholder="Enter your name">
  <button class="btn" onclick="saveProfile()">SAVE NAME</button>
 </section>
 
@@ -290,25 +195,21 @@ main{max-width:700px;margin:auto;padding:18px}
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 
 <script>
-const API_URL =
- "https://neon-reels-api.nishantkrspj9546.workers.dev";
+const API_URL="https://neon-reels-api.nishantkrspj9546.workers.dev";
 
-const firebaseConfig = {
- apiKey: "AIzaSyCvT_9GkVf4rUx4qvwtI7NeuXC3s318fzw",
- authDomain: "neon-reels-2d495.firebaseapp.com",
- projectId: "neon-reels-2d495",
- storageBucket: "neon-reels-2d495.firebasestorage.app",
- messagingSenderId: "192802425010",
- appId: "1:192802425010:web:0601a75df75d98761ee1ab"
+const firebaseConfig={
+ apiKey:"AIzaSyCvT_9GkVf4rUx4qvwtI7NeuXC3s318fzw",
+ authDomain:"neon-reels-2d495.firebaseapp.com",
+ projectId:"neon-reels-2d495",
+ storageBucket:"neon-reels-2d495.firebasestorage.app",
+ messagingSenderId:"192802425010",
+ appId:"1:192802425010:web:0601a75df75d98761ee1ab"
 };
 
-if(!firebase.apps.length){
- firebase.initializeApp(firebaseConfig);
-}
+if(!firebase.apps.length)firebase.initializeApp(firebaseConfig);
 
 const auth=firebase.auth();
 let currentUser=null;
-let verifiedPaymentTotal=0;
 
 function readNumber(key){
  const n=Number(localStorage.getItem(key));
@@ -317,7 +218,6 @@ function readNumber(key){
 
 function loadProfile(){
  const name=localStorage.getItem("neon_player_name")||"Player";
-
  document.getElementById("playerName").textContent=name;
  document.getElementById("nameInput").value=name;
 
@@ -333,12 +233,7 @@ function loadProfile(){
 
 function saveProfile(){
  const name=document.getElementById("nameInput").value.trim();
-
- if(!name){
-  alert("Please enter a name");
-  return;
- }
-
+ if(!name){alert("Please enter a name");return;}
  localStorage.setItem("neon_player_name",name);
  loadProfile();
  alert("Profile name saved!");
@@ -349,31 +244,20 @@ function selectAmount(amount){
 }
 
 function showPaymentQR(){
- const amount=Number(
-  document.getElementById("depositAmount").value
- );
-
+ const amount=Number(document.getElementById("depositAmount").value);
  if(!Number.isInteger(amount)||amount<1||amount>10000){
   alert("Enter an amount between ₹1 and ₹10,000");
   return;
  }
-
- document.getElementById("paymentAmount").textContent=
-  "Payment Amount: ₹"+amount;
-
+ document.getElementById("paymentAmount").textContent="Payment Amount: ₹"+amount;
  document.getElementById("qrBox").style.display="block";
  document.getElementById("paymentForm").style.display="block";
-
  document.getElementById("paymentStatus").style.display="none";
-
- document.getElementById("qrBox").scrollIntoView({
-  behavior:"smooth",block:"center"
- });
+ document.getElementById("qrBox").scrollIntoView({behavior:"smooth",block:"center"});
 }
 
 async function apiRequest(path,method="GET",body=null){
- if(!currentUser) throw new Error("Please login first.");
-
+ if(!currentUser)throw new Error("Please login first.");
  const token=await currentUser.getIdToken();
 
  const res=await fetch(API_URL+path,{
@@ -386,11 +270,7 @@ async function apiRequest(path,method="GET",body=null){
  });
 
  const data=await res.json().catch(()=>({}));
-
- if(!res.ok){
-  throw new Error(data.error||data.message||"Request failed");
- }
-
+ if(!res.ok)throw new Error(data.error||data.message||"Request failed");
  return data;
 }
 
@@ -400,35 +280,21 @@ async function submitPaymentRequest(){
  const button=document.getElementById("submitPaymentButton");
 
  if(!Number.isInteger(amount)||amount<1||amount>10000){
-  alert("Enter a valid amount");
-  return;
+  alert("Enter a valid amount");return;
  }
-
  if(!/^[A-Za-z0-9-]{8,32}$/.test(utr)){
-  alert("Enter a valid UTR number");
-  return;
+  alert("Enter a valid UTR number");return;
  }
-
- if(!currentUser){
-  alert("Please login first");
-  return;
- }
+ if(!currentUser){alert("Please login first");return;}
 
  button.disabled=true;
  button.textContent="SUBMITTING...";
 
  try{
-  const result=await apiRequest(
-   "/api/payment/request","POST",{amount,utr}
-  );
-
-  showStatus(
-   result.message||"Payment request submitted successfully."
-  );
-
+  const result=await apiRequest("/api/payment/request","POST",{amount,utr});
+  showStatus(result.message||"Payment request submitted successfully.");
   document.getElementById("utrNumber").value="";
   await loadTransactions();
-
  }catch(error){
   showStatus(error.message,true);
  }finally{
@@ -446,11 +312,7 @@ function showStatus(message,error=false){
 
 function escapeHTML(value){
  return String(value).replace(/[&<>"']/g,c=>({
-  "&":"&amp;",
-  "<":"&lt;",
-  ">":"&gt;",
-  '"':"&quot;",
-  "'":"&#39;"
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
  }[c]));
 }
 
@@ -458,8 +320,7 @@ async function loadTransactions(){
  const container=document.getElementById("transactions");
 
  if(!currentUser){
-  container.innerHTML=
-   '<p class="note">Please login to view transactions.</p>';
+  container.innerHTML='<p class="note">Please login to view transactions.</p>';
   return;
  }
 
@@ -467,16 +328,15 @@ async function loadTransactions(){
   const data=await apiRequest("/api/payment/requests");
   const items=data.requests||[];
 
-  verifiedPaymentTotal=items
-   .filter(item=>item.status==="verified")
+  const verifiedTotal=items
+   .filter(item=>String(item.status).toLowerCase()==="verified")
    .reduce((sum,item)=>sum+Number(item.amount||0),0);
 
   document.getElementById("balance").textContent=
-   "₹"+verifiedPaymentTotal.toLocaleString("en-IN");
+   "₹"+verifiedTotal.toLocaleString("en-IN");
 
   if(!items.length){
-   container.innerHTML=
-    '<p class="note">No verified transactions available.</p>';
+   container.innerHTML='<p class="note">No transactions found.</p>';
    return;
   }
 
@@ -484,7 +344,6 @@ async function loadTransactions(){
 
   items.forEach(item=>{
    const status=String(item.status||"pending").toLowerCase();
-
    const cls=status==="verified"?"approved":
     status==="rejected"?"rejected":"pending";
 
@@ -497,8 +356,7 @@ async function loadTransactions(){
     "</strong><br>UTR: "+escapeHTML(item.utr||"")+
     "<br>Status: <strong class='"+cls+"'>"+
     escapeHTML(status.toUpperCase())+
-    "</strong><br>Date: "+
-    escapeHTML(item.created_at||"");
+    "</strong><br>Date: "+escapeHTML(item.created_at||"");
 
    container.appendChild(div);
   });
@@ -512,10 +370,10 @@ async function loadTransactions(){
 
 auth.onAuthStateChanged(user=>{
  currentUser=user;
-
  if(user){
   loadTransactions();
  }else{
+  document.getElementById("balance").textContent="₹0";
   document.getElementById("transactions").innerHTML=
    '<p class="note">Please login from Home page.</p>';
  }
@@ -523,6 +381,5 @@ auth.onAuthStateChanged(user=>{
 
 loadProfile();
 </script>
-
 </body>
 </html>
