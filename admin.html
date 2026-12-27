@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Neon Reels - Admin Panel</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  padding:20px;
+  background:#10121b;
+  color:white;
+  font-family:Arial,sans-serif;
+}
+.container{max-width:800px;margin:auto}
+h1{color:#00e5ff;text-align:center}
+.card{
+  background:#1c2030;
+  padding:18px;
+  border-radius:12px;
+  margin:15px 0;
+}
+input{
+  width:100%;
+  padding:13px;
+  margin:8px 0;
+  border:1px solid #444;
+  border-radius:8px;
+  background:#10121b;
+  color:white;
+}
+button{
+  padding:12px 18px;
+  border:0;
+  border-radius:8px;
+  background:#00c8e8;
+  color:#071016;
+  font-weight:bold;
+  cursor:pointer;
+}
+button:disabled{opacity:.5}
+.refresh{background:#a78bfa}
+.payment{
+  border:1px solid #3a4055;
+  padding:15px;
+  border-radius:10px;
+  margin:12px 0;
+  overflow-wrap:anywhere;
+}
+.small{color:#aab2c5;font-size:13px}
+.status{color:#ffc857}
+#message{margin:12px 0;color:#00e5ff}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<h1>NEON REELS ADMIN</h1>
+
+<div class="card">
+  <h3>Admin Login</h3>
+  <input
+    type="password"
+    id="secret"
+    placeholder="Enter ADMIN_SECRET"
+    autocomplete="off"
+  >
+  <button onclick="loadPayments()">Login / Load Payments</button>
+  <p class="small">
+    Enter the ADMIN_SECRET configured in Cloudflare.
+    Do not put this secret inside the HTML source code.
+  </p>
+</div>
+
+<div class="card">
+  <h3>Payment Requests</h3>
+  <button class="refresh" onclick="loadPayments()">Refresh</button>
+  <div id="message"></div>
+  <div id="payments">Login to view payment requests.</div>
+</div>
+
+</div>
+
+<script>
+const API = "https://neon-reels-api.nishantkrspj9546.workers.dev";
+
+function headers(){
+  return {
+    "Content-Type":"application/json",
+    "X-Admin-Secret":document.getElementById("secret").value.trim()
+  };
+}
+
+function showMessage(message){
+  document.getElementById("message").textContent=message;
+}
+
+async function loadPayments(){
+  const secret=document.getElementById("secret").value.trim();
+
+  if(!secret){
+    showMessage("Please enter ADMIN_SECRET.");
+    return;
+  }
+
+  const box=document.getElementById("payments");
+  box.textContent="Loading...";
+  showMessage("");
+
+  try{
+    const response=await fetch(
+      API+"/api/admin/payment/pending",
+      {method:"GET",headers:headers()}
+    );
+
+    const data=await response.json();
+
+    if(!response.ok){
+      throw new Error(data.error || data.message || "Request failed");
+    }
+
+    const requests =
+      Array.isArray(data) ? data :
+      Array.isArray(data.requests) ? data.requests :
+      Array.isArray(data.pending) ? data.pending :
+      Array.isArray(data.results) ? data.results : [];
+
+    if(requests.length===0){
+      box.textContent="No pending payment requests.";
+      return;
+    }
+
+    box.innerHTML="";
+
+    requests.forEach(payment=>{
+      const card=document.createElement("div");
+      card.className="payment";
+
+      const title=document.createElement("h3");
+      title.textContent="Payment #"+payment.id;
+
+      const details=document.createElement("div");
+      details.innerHTML=`
+        <p>Amount: <b></b></p>
+        <p>UID: <b></b></p>
+        <p>UTR: <b></b></p>
+        <p>Status: <span class="status"></span></p>
+        <p class="small">Date: <span></span></p>
+        <p>Note: <span></span></p>
+      `;
+
+      const values=details.querySelectorAll("b");
+      values[0].textContent="₹"+payment.amount;
+      values[1].textContent=payment.uid || "";
+      values[2].textContent=payment.utr || "";
+
+      details.querySelector(".status").textContent=payment.status || "pending";
+      details.querySelector(".small span").textContent=payment.created_at || "";
+      details.querySelector("p:last-child span").textContent=payment.payment_note || "";
+
+      const verify=document.createElement("button");
+      verify.textContent="Verify Payment";
+      verify.disabled=payment.status!=="pending";
+      verify.onclick=()=>verifyPayment(payment.id,verify);
+
+      card.append(title,details,verify);
+      box.appendChild(card);
+    });
+
+    showMessage("Payment requests loaded.");
+
+  }catch(error){
+    box.textContent="Could not load payments.";
+    showMessage(error.message);
+  }
+}
+
+async function verifyPayment(id,button){
+  if(!confirm("Are you sure you want to verify payment #"+id+"?")){
+    return;
+  }
+
+  button.disabled=true;
+  button.textContent="Verifying...";
+
+  try{
+    const response=await fetch(
+      API+"/api/admin/payment/verify",
+      {
+        method:"POST",
+        headers:headers(),
+        body:JSON.stringify({id:id})
+      }
+    );
+
+    const data=await response.json();
+
+    if(!response.ok){
+      throw new Error(data.error || data.message || "Verification failed");
+    }
+
+    alert("Payment verified successfully.");
+    await loadPayments();
+
+  }catch(error){
+    alert(error.message);
+    button.disabled=false;
+    button.textContent="Verify Payment";
+  }
+}
+</script>
+</body>
+</html>
